@@ -1,23 +1,23 @@
 import { useInView } from '@/hooks/useInView';
-import { useState } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 
 const contactInfo = [
   {
     icon: 'ri-mail-line',
     label: 'Email',
-    value: 'oween.unda@example.com',
-    href: 'mailto:oween.unda@example.com',
+    value: 'oweenunda.dev@gmail.com',
+    href: 'mailto:oweenunda.dev@gmail.com',
   },
   {
     icon: 'ri-phone-line',
     label: 'Teléfono',
-    value: '+34 123 456 789',
-    href: 'tel:+34123456789',
+    value: '+57 3217775033',
+    href: 'tel:+573217775033',
   },
   {
     icon: 'ri-map-pin-line',
     label: 'Ubicación',
-    value: 'España',
+    value: 'Colombia',
     href: '#',
   },
 ];
@@ -26,12 +26,12 @@ const socialLinks = [
   {
     icon: 'ri-github-line',
     label: 'GitHub',
-    href: 'https://github.com/oweenunda',
+    href: 'https://github.com/owenunda',
   },
   {
     icon: 'ri-linkedin-box-line',
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/oweenunda',
+    href: 'https://www.linkedin.com/in/oweenunda/',
   },
   {
     icon: 'ri-twitter-x-line',
@@ -42,13 +42,7 @@ const socialLinks = [
 
 export function Contact() {
   const { ref, isInView } = useInView({ threshold: 0.1 });
-  const [email, setEmail] = useState('');
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    alert(`Gracias por suscribirte con: ${email}`);
-    setEmail('');
-  };
+  const [state, handleSubmit] = useForm("xpqzynbn");
 
   return (
     <section id="contacto" className="section-padding bg-background">
@@ -117,35 +111,88 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Newsletter */}
+          {/* Contact Form */}
           <div className="bg-card rounded-3xl p-8 shadow-card">
             <h3 className="font-serif text-2xl text-foreground mb-4">
-              Mantente actualizado
+              Háblame
             </h3>
-            <p className="text-muted-foreground mb-6">
-              Suscríbete para recibir actualizaciones sobre nuevos proyectos
-              y mi progreso como desarrollador backend.
-            </p>
-
-            <form onSubmit={handleSubscribe} className="space-y-4">
-              <div className="relative">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="tu@email.com"
-                  required
-                  className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
-                />
+            {state.succeeded ? (
+              <div className="text-center py-8">
+                <i className="ri-checkbox-circle-line text-5xl text-primary mb-4 block" />
+                <p className="text-foreground text-lg font-medium mb-2">
+                  ¡Mensaje enviado!
+                </p>
+                <p className="text-muted-foreground">
+                  Gracias por contactarme. Te responderé pronto.
+                </p>
               </div>
-              <button
-                type="submit"
-                className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-2xl font-medium hover:bg-terracotta-dark transition-colors duration-300"
-              >
-                Suscribirse
-                <i className="ri-arrow-right-line ml-2" />
-              </button>
-            </form>
+            ) : (
+              <>
+                <p className="text-muted-foreground mb-6">
+                  ¿Tienes alguna pregunta o propuesta? Envíame un mensaje y te
+                  responderé lo antes posible.
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="relative">
+                    <input
+                      id="name"
+                      type="text"
+                      name="name"
+                      placeholder="Tu nombre"
+                      required
+                      className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
+                    />
+                    <ValidationError 
+                      prefix="Name" 
+                      field="name"
+                      errors={state.errors}
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+                  <div className="relative">
+                    <input
+                      id="email"
+                      type="email"
+                      name="email"
+                      placeholder="tu@email.com"
+                      required
+                      className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
+                    />
+                    <ValidationError 
+                      prefix="Email" 
+                      field="email"
+                      errors={state.errors}
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+                  <div className="relative">
+                    <textarea
+                      id="message"
+                      name="message"
+                      placeholder="Tu mensaje..."
+                      required
+                      rows={4}
+                      className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300 resize-none"
+                    />
+                    <ValidationError 
+                      prefix="Message" 
+                      field="message"
+                      errors={state.errors}
+                      className="text-red-500 text-sm mt-1"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={state.submitting}
+                    className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-2xl font-medium hover:bg-terracotta-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {state.submitting ? 'Enviando...' : 'Enviar mensaje'}
+                    <i className="ri-send-plane-line ml-2" />
+                  </button>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </div>
