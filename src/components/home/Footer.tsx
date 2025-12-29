@@ -8,7 +8,7 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { icon: 'ri-github-line', href: 'https://github.com/oweenunda', label: 'GitHub' },
+  { icon: 'ri-github-line', href: 'https://github.com/owenunda', label: 'GitHub' },
   { icon: 'ri-linkedin-box-line', href: 'https://linkedin.com/in/oweenunda', label: 'LinkedIn' },
   { icon: 'ri-twitter-x-line', href: 'https://twitter.com/oweenunda', label: 'Twitter' },
 ];
