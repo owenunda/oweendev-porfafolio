@@ -2,26 +2,29 @@ import { useInView } from '@/hooks/useInView';
 
 const experiences = [
   {
-    title: 'Junior Backend Developer',
-    company: 'Proyectos Personales',
-    period: '2024 - Presente',
+    title: 'Desarrollador Backend',
+    company: 'Aurobits Solutions – Medellín, Colombia',
+    period: 'May 2025 - Presente',
     responsibilities: [
-      'Desarrollo de APIs RESTful con Node.js y Express',
-      'Implementación de bases de datos PostgreSQL y MongoDB',
-      'Aprendizaje continuo de mejores prácticas de desarrollo',
+      'Desarrollo del backend de un sistema de facturación flexible y modular utilizando Node.js y Express.js',
+      'Creación de una API RESTful para gestionar productos, clientes, ventas, pagos y reportes',
+      'Implementación de autenticación de usuarios, configuración de impuestos y descuentos, y soporte para distintos tipos de facturas',
+      'Integración con bases de datos PostgreSQL, optimizando consultas y rendimiento',
+      'Colaboración en equipo aplicando buenas prácticas de desarrollo y control de versiones con Git/GitHub',
     ],
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB'],
+    stack: ['Node.js', 'Express.js', 'PostgreSQL', 'Git', 'GitHub'],
   },
   {
-    title: 'Desarrollador en Formación',
-    company: 'Bootcamp / Autodidacta',
-    period: '2023 - 2024',
+    title: 'Desarrollador Junior',
+    company: 'Proyectos Independientes / Freelance',
+    period: '2024 - 2025',
     responsibilities: [
-      'Estudio de fundamentos de programación backend',
-      'Desarrollo de proyectos de práctica con diversas tecnologías',
-      'Participación en comunidades de desarrollo',
+      'Desarrollo de páginas web simples y sistemas backend para pequeñas empresas',
+      'Creación de una plataforma para una productora de quesos, con registro y gestión de información sobre tipos de queso y producción',
+      'Implementación de bases de datos y funcionalidades básicas de administración de información',
+      'Trabajo autónomo aplicando buenas prácticas de desarrollo y adaptándome a las necesidades del cliente',
     ],
-    stack: ['Python', 'Java', 'Git', 'Linux'],
+    stack: ['Node.js', 'PostgreSQL', 'MongoDB', 'Git'],
   },
 ];
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import logoOween from '@/assets/logoOween.png';
 
 const navLinks = [
   { href: '#inicio', label: 'Inicio' },
@@ -34,9 +35,9 @@ export function Navbar() {
         {/* Logo */}
         <a
           href="#inicio"
-          className="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center font-serif text-xl font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+          className="flex items-center transition-opacity duration-300 hover:opacity-80"
         >
-          OU
+          <img src={logoOween} alt="Oween Unda Logo" className="h-12 w-auto" />
         </a>
 
         {/* Desktop Navigation */}

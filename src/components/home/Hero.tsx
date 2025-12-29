@@ -40,6 +40,14 @@ export function Hero() {
             Ver Proyectos
           </a>
           <a
+            href="/oweenunda_cv.pdf"
+            download="Oween_Unda_CV.pdf"
+            className="px-8 py-4 bg-secondary text-secondary-foreground rounded-xl font-medium text-lg hover:bg-secondary/80 transition-all duration-300 hover:scale-105 shadow-card hover:shadow-card-hover flex items-center gap-2"
+          >
+            <i className="ri-download-line text-xl" />
+            Descargar CV
+          </a>
+          <a
             href="#contacto"
             className="px-8 py-4 bg-transparent border-2 border-foreground/20 text-foreground rounded-xl font-medium text-lg hover:border-primary hover:text-primary transition-all duration-300"
           >

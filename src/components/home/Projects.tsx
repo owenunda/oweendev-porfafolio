@@ -1,5 +1,6 @@
 import { useInView } from '@/hooks/useInView';
 import projectMicroservices from '@/assets/project-microservices.jpg';
+import dailyRewardApi from '@/assets/dailyRewardApi.png'
 import projectFintech from '@/assets/project-fintech.jpg';
 import projectCache from '@/assets/project-cache.jpg';
 import projectGraphql from '@/assets/project-graphql.jpg';
@@ -14,10 +15,14 @@ const projects = [
     stack: ['Node.js', 'PostgreSQL', 'Redis', 'Docker'],
   },
   {
-    title: 'API RESTful de Gestión Financiera',
-    description: 'API robusta con autenticación JWT, rate limiting y documentación Swagger. Integración con múltiples pasarelas de pago.',
-    image: projectFintech,
-    stack: ['Python', 'FastAPI', 'MongoDB', 'JWT'],
+    title: 'Daily Rewards API',
+    description: 'Backend API con sistema de recompensas diarias, cooldowns automáticos con Redis TTL y documentación Swagger completa. Arquitectura limpia y escalable.',
+    image: dailyRewardApi,
+    stack: ['Node.js', 'Express', 'PostgreSQL', 'Redis', 'JWT', 'Swagger'],
+    urls: {
+      demo: 'https://daily-reward-production.up.railway.app/',
+      codigo: 'https://github.com/owenunda/daily-rewards-api'
+    }
   },
   {
     title: 'Sistema de Caché Distribuido',
@@ -111,14 +116,45 @@ export function Projects() {
 
                 {/* Action Buttons */}
                 <div className="flex gap-3">
-                  <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-terracotta-dark transition-colors duration-300">
-                    <i className="ri-external-link-line" />
-                    Ver Demo
-                  </button>
-                  <button className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:border-primary hover:text-primary transition-colors duration-300">
-                    <i className="ri-github-line" />
-                    Código
-                  </button>
+                  {project.urls?.demo ? (
+                    <a
+                      href={project.urls.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-terracotta-dark transition-colors duration-300"
+                    >
+                      <i className="ri-external-link-line" />
+                      Ver Demo
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-primary/50 text-primary-foreground rounded-xl text-sm font-medium cursor-not-allowed opacity-50"
+                    >
+                      <i className="ri-external-link-line" />
+                      Ver Demo
+                    </button>
+                  )}
+                  
+                  {project.urls?.codigo ? (
+                    <a
+                      href={project.urls.codigo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:border-primary hover:text-primary transition-colors duration-300"
+                    >
+                      <i className="ri-github-line" />
+                      Código
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border/50 rounded-xl text-sm font-medium cursor-not-allowed opacity-50"
+                    >
+                      <i className="ri-github-line" />
+                      Código
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

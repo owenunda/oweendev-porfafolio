@@ -140,16 +140,6 @@ export function Skills() {
             </div>
           ))}
         </div>
-
-        {/* Legend */}
-        <div className="flex flex-wrap justify-center gap-6 mt-12">
-          {(['Expert', 'Senior', 'Mid', 'Junior'] as SkillLevel[]).map((level) => (
-            <div key={level} className="flex items-center gap-2">
-              <span className={`w-4 h-4 rounded ${levelStyles[level]}`} />
-              <span className="text-sm text-muted-foreground">{level}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
