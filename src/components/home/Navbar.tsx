@@ -36,7 +36,7 @@ export function Navbar() {
           href="#inicio"
           className="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center font-serif text-xl font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
         >
-          JD
+          OU
         </a>
 
         {/* Desktop Navigation */}

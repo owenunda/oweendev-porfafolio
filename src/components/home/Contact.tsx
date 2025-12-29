@@ -5,8 +5,8 @@ const contactInfo = [
   {
     icon: 'ri-mail-line',
     label: 'Email',
-    value: 'juan.dev@example.com',
-    href: 'mailto:juan.dev@example.com',
+    value: 'oween.unda@example.com',
+    href: 'mailto:oween.unda@example.com',
   },
   {
     icon: 'ri-phone-line',
@@ -17,7 +17,7 @@ const contactInfo = [
   {
     icon: 'ri-map-pin-line',
     label: 'Ubicación',
-    value: 'Madrid, España',
+    value: 'España',
     href: '#',
   },
 ];
@@ -26,17 +26,17 @@ const socialLinks = [
   {
     icon: 'ri-github-line',
     label: 'GitHub',
-    href: 'https://github.com/juandev',
+    href: 'https://github.com/oweenunda',
   },
   {
     icon: 'ri-linkedin-box-line',
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/juandev',
+    href: 'https://linkedin.com/in/oweenunda',
   },
   {
     icon: 'ri-twitter-x-line',
     label: 'Twitter',
-    href: 'https://twitter.com/juandev',
+    href: 'https://twitter.com/oweenunda',
   },
 ];
 
@@ -46,7 +46,6 @@ export function Contact() {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle subscription
     alert(`Gracias por suscribirte con: ${email}`);
     setEmail('');
   };
@@ -60,7 +59,7 @@ export function Contact() {
             Contacto
           </h2>
           <p className="text-muted-foreground text-lg">
-            Hablemos sobre tu próximo proyecto
+            ¿Tienes un proyecto en mente? ¡Hablemos!
           </p>
         </div>
 
@@ -124,8 +123,8 @@ export function Contact() {
               Mantente actualizado
             </h3>
             <p className="text-muted-foreground mb-6">
-              Suscríbete para recibir actualizaciones sobre nuevos proyectos,
-              artículos técnicos y recursos de desarrollo backend.
+              Suscríbete para recibir actualizaciones sobre nuevos proyectos
+              y mi progreso como desarrollador backend.
             </p>
 
             <form onSubmit={handleSubscribe} className="space-y-4">

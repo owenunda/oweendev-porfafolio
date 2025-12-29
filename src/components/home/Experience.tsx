@@ -2,48 +2,26 @@ import { useInView } from '@/hooks/useInView';
 
 const experiences = [
   {
-    title: 'Senior Backend Engineer',
-    company: 'Tech Solutions Inc.',
-    period: '2022 - Presente',
-    responsibilities: [
-      'Diseño e implementación de arquitectura de microservicios',
-      'Optimización de queries SQL (mejora 60% rendimiento)',
-      'Liderazgo de equipo de 5 desarrolladores',
-    ],
-    stack: ['Node.js', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes'],
-  },
-  {
-    title: 'Backend Developer',
-    company: 'Digital Innovations',
-    period: '2020 - 2022',
-    responsibilities: [
-      'Desarrollo de APIs RESTful escalables',
-      'Implementación de sistema de caché con Redis',
-      'Integración de servicios de terceros',
-    ],
-    stack: ['Python', 'FastAPI', 'MongoDB', 'AWS'],
-  },
-  {
-    title: 'Full Stack Developer',
-    company: 'StartupXYZ',
-    period: '2019 - 2020',
-    responsibilities: [
-      'Desarrollo de aplicaciones web completas',
-      'Implementación de autenticación JWT',
-      'Optimización de rendimiento frontend y backend',
-    ],
-    stack: ['Node.js', 'React', 'PostgreSQL'],
-  },
-  {
     title: 'Junior Backend Developer',
-    company: 'CodeFactory',
-    period: '2018 - 2019',
+    company: 'Proyectos Personales',
+    period: '2024 - Presente',
     responsibilities: [
-      'Desarrollo de APIs REST',
-      'Mantenimiento de bases de datos',
-      'Implementación de tests unitarios',
+      'Desarrollo de APIs RESTful con Node.js y Express',
+      'Implementación de bases de datos PostgreSQL y MongoDB',
+      'Aprendizaje continuo de mejores prácticas de desarrollo',
     ],
-    stack: ['Java', 'Spring Boot', 'MySQL'],
+    stack: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB'],
+  },
+  {
+    title: 'Desarrollador en Formación',
+    company: 'Bootcamp / Autodidacta',
+    period: '2023 - 2024',
+    responsibilities: [
+      'Estudio de fundamentos de programación backend',
+      'Desarrollo de proyectos de práctica con diversas tecnologías',
+      'Participación en comunidades de desarrollo',
+    ],
+    stack: ['Python', 'Java', 'Git', 'Linux'],
   },
 ];
 
@@ -59,7 +37,7 @@ export function Experience() {
             Experiencia
           </h2>
           <p className="text-muted-foreground text-lg">
-            Mi trayectoria profesional
+            Mi trayectoria como desarrollador
           </p>
         </div>
 
