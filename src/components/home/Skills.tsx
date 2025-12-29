@@ -22,10 +22,10 @@ const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Node.js', level: 'Mid' },
       { name: 'Python', level: 'Junior' },
-      { name: 'Java', level: 'Junior' },
+      { name: 'NestJS', level: 'Junior' },
       { name: 'Express.js', level: 'Mid' },
-      { name: 'FastAPI', level: 'Junior' },
-      { name: 'Spring Boot', level: 'Junior' },
+      { name: 'JWT', level: 'Junior' },
+      { name: 'Socket.io', level: 'Junior' },
     ],
   },
   {
