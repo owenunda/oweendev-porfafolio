@@ -14,21 +14,21 @@ export function Hero() {
       <div className="relative z-10 section-container text-center py-20">
         {/* Subtitle */}
         <p className="text-primary font-medium tracking-widest text-sm md:text-base mb-6 animate-fade-in-up">
-          Backend Developer
+          Junior Backend Developer
         </p>
 
         {/* Main Title */}
         <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-foreground mb-8 animate-fade-in-up leading-tight">
-          Arquitectura
+          Oween
           <br />
-          <span className="text-primary">&</span> Sistemas
+          <span className="text-primary">Unda</span>
         </h1>
 
         {/* Description */}
         <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-12 animate-fade-in-up-delay-1 leading-relaxed">
-          Especializado en desarrollo backend con experiencia full stack.
+          Desarrollador Backend Junior con pasión por aprender.
           <br className="hidden sm:block" />
-          Construyendo APIs escalables, microservicios y arquitecturas robustas.
+          Construyendo APIs, bases de datos y arquitecturas escalables.
         </p>
 
         {/* CTA Buttons */}
@@ -63,11 +63,11 @@ export function Hero() {
           </div>
           <div className="flex items-center gap-2">
             <i className="ri-database-2-line" />
-            <span>PostgreSQL / MongoDB / Redis</span>
+            <span>PostgreSQL / MongoDB / MySQL</span>
           </div>
           <div className="flex items-center gap-2">
             <i className="ri-cloud-line" />
-            <span>AWS / Docker / Kubernetes</span>
+            <span>Docker / Git / Linux</span>
           </div>
         </div>
       </div>

@@ -24,7 +24,7 @@ export function About() {
               <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-card bg-muted">
                 <img
                   src={developerProfile}
-                  alt="Desarrollador Backend trabajando"
+                  alt="Oween Unda - Desarrollador Backend Junior"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
@@ -37,35 +37,34 @@ export function About() {
           {/* Content Column */}
           <div className="lg:col-span-3 order-2 lg:order-2">
             <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-6">
-              Desarrollador Backend con Visión Full Stack
+              Desarrollador Backend Junior con Visión Full Stack
             </h3>
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Especializado en el desarrollo de sistemas backend robustos y escalables, 
-                con más de 5 años de experiencia construyendo arquitecturas de microservicios, 
-                APIs RESTful y GraphQL, y optimizando bases de datos para alto rendimiento.
+                Soy un desarrollador backend junior con gran pasión por aprender y crecer 
+                en el mundo del desarrollo de software. Me especializo en construir APIs, 
+                trabajar con bases de datos y entender arquitecturas de sistemas.
               </p>
               <p>
-                Mi enfoque principal está en el backend, pero mi experiencia full stack 
-                me permite entender el ciclo completo del desarrollo, desde la base de datos 
-                hasta la interfaz de usuario, lo que me da una perspectiva única para diseñar 
-                soluciones integrales.
+                Mi enfoque principal está en el backend (80%), pero también tengo 
+                conocimientos de frontend (20%) que me permiten entender el ciclo completo 
+                del desarrollo, desde la base de datos hasta la interfaz de usuario.
               </p>
               <p>
-                Apasionado por la arquitectura de software limpia, los patrones de diseño 
-                y las mejores prácticas de desarrollo. Siempre buscando optimizar el rendimiento 
-                y la escalabilidad de los sistemas.
+                Estoy constantemente aprendiendo nuevas tecnologías, patrones de diseño 
+                y mejores prácticas. Mi objetivo es convertirme en un desarrollador 
+                backend senior capaz de diseñar sistemas escalables y robustos.
               </p>
             </div>
 
             {/* Specialties */}
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
               {[
-                { icon: 'ri-server-line', text: 'Arquitecturas escalables' },
-                { icon: 'ri-database-2-line', text: 'Optimización de bases de datos' },
-                { icon: 'ri-git-branch-line', text: 'Microservicios' },
-                { icon: 'ri-speed-line', text: 'APIs de alto rendimiento' },
+                { icon: 'ri-server-line', text: 'Desarrollo de APIs' },
+                { icon: 'ri-database-2-line', text: 'Bases de datos SQL/NoSQL' },
+                { icon: 'ri-git-branch-line', text: 'Control de versiones' },
+                { icon: 'ri-code-line', text: 'Clean Code' },
               ].map((item, index) => (
                 <div
                   key={index}

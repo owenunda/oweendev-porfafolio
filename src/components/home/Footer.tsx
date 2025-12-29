@@ -8,9 +8,9 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { icon: 'ri-github-line', href: 'https://github.com/juandev', label: 'GitHub' },
-  { icon: 'ri-linkedin-box-line', href: 'https://linkedin.com/in/juandev', label: 'LinkedIn' },
-  { icon: 'ri-twitter-x-line', href: 'https://twitter.com/juandev', label: 'Twitter' },
+  { icon: 'ri-github-line', href: 'https://github.com/oweenunda', label: 'GitHub' },
+  { icon: 'ri-linkedin-box-line', href: 'https://linkedin.com/in/oweenunda', label: 'LinkedIn' },
+  { icon: 'ri-twitter-x-line', href: 'https://twitter.com/oweenunda', label: 'Twitter' },
 ];
 
 export function Footer() {
@@ -26,11 +26,11 @@ export function Footer() {
               href="#inicio"
               className="inline-flex items-center justify-center w-14 h-14 rounded-full border-2 border-primary-foreground/30 font-serif text-2xl font-semibold mb-4 hover:bg-primary-foreground hover:text-primary transition-all duration-300"
             >
-              JD
+              OU
             </a>
             <p className="text-primary-foreground/80 leading-relaxed">
-              Desarrollador Backend especializado en arquitecturas escalables, 
-              APIs de alto rendimiento y microservicios.
+              Desarrollador Backend Junior con pasión por aprender y construir 
+              APIs, bases de datos y arquitecturas escalables.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export function Footer() {
       {/* Copyright */}
       <div className="border-t border-primary-foreground/10">
         <div className="section-container py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/60">
-          <p>© {currentYear} Juan Desarrollador. Todos los derechos reservados.</p>
+          <p>© {currentYear} Oween Unda. Todos los derechos reservados.</p>
           <a
             href="https://readdy.ai/?ref=logo"
             target="_blank"
