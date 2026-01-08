@@ -1,5 +1,5 @@
 import { useInView } from '@/hooks/useInView';
-import developerProfile from '@/assets/developer-profile.jpg';
+import developerProfile from '@/assets/undraw_programming.svg';
 
 export function About() {
   const { ref, isInView } = useInView({ threshold: 0.1 });

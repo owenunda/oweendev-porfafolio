@@ -78,16 +78,8 @@ export function Footer() {
 
       {/* Copyright */}
       <div className="border-t border-primary-foreground/10">
-        <div className="section-container py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/60">
+        <div className="section-container py-6 flex items-center justify-center text-sm text-primary-foreground/60">
           <p>© {currentYear} Oween Unda. Todos los derechos reservados.</p>
-          <a
-            href="https://readdy.ai/?ref=logo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-primary-foreground transition-colors duration-300"
-          >
-            Powered by Readdy
-          </a>
         </div>
       </div>
     </footer>
