@@ -67,7 +67,7 @@ export function Hero() {
         <div className="absolute bottom-8 left-0 right-0 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground animate-fade-in-up-delay-3">
           <div className="flex items-center gap-2">
             <i className="ri-terminal-box-line" />
-            <span>Node.js / Python / Java</span>
+            <span>Node.js / React Native / NestJS</span>
           </div>
           <div className="flex items-center gap-2">
             <i className="ri-database-2-line" />

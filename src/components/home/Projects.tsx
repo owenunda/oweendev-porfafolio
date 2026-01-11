@@ -31,10 +31,14 @@ const projects = [
     stack: ['Redis', 'Node.js', 'AWS', 'Kubernetes'],
   },
   {
-    title: 'GraphQL Gateway',
-    description: 'Gateway unificado para múltiples microservicios con Apollo Server, implementando federation y caching inteligente.',
+    title: 'Activity Tracker API',
+    description: 'Implementación de sistema de registro y análisis de eventos con MongoDB, permitiendo consultas avanzadas y reducción del tiempo de respuesta en 60% mediante agregaciones optimizadas.',
     image: projectGraphql,
-    stack: ['Apollo Server', 'Node.js', 'PostgreSQL', 'Docker'],
+    stack: ['Node.js', 'Express', 'TypeScript', 'MongoDB'],
+    urls: {
+      demo: 'https://activity-insights-dashboard-production.up.railway.app/docs',
+      codigo: 'https://github.com/owenunda/activity-tracker-api'
+    }
   },
   {
     title: 'Pipeline CI/CD Automatizado',

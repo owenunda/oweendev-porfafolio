@@ -21,7 +21,6 @@ const skillCategories: SkillCategory[] = [
     emphasis: '80% del enfoque',
     skills: [
       { name: 'Node.js', level: 'Mid' },
-      { name: 'Python', level: 'Junior' },
       { name: 'NestJS', level: 'Junior' },
       { name: 'Express.js', level: 'Mid' },
       { name: 'JWT', level: 'Junior' },
