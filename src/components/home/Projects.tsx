@@ -3,7 +3,7 @@ import projectMicroservices from '@/assets/project-microservices.jpg';
 import dailyRewardApi from '@/assets/dailyRewardApi.png'
 import projectFintech from '@/assets/project-fintech.jpg';
 import projectCache from '@/assets/project-cache.jpg';
-import projectGraphql from '@/assets/project-graphql.jpg';
+import activityTrackerApiImage from '@/assets/103shots_so.png';
 import projectCicd from '@/assets/project-cicd.jpg';
 import projectMonitoring from '@/assets/project-monitoring.jpg';
 
@@ -33,10 +33,10 @@ const projects = [
   {
     title: 'Activity Tracker API',
     description: 'Implementación de sistema de registro y análisis de eventos con MongoDB, permitiendo consultas avanzadas y reducción del tiempo de respuesta en 60% mediante agregaciones optimizadas.',
-    image: projectGraphql,
+    image: activityTrackerApiImage,
     stack: ['Node.js', 'Express', 'TypeScript', 'MongoDB'],
     urls: {
-      demo: 'https://activity-insights-dashboard-production.up.railway.app/docs',
+      demo: 'https://activity.frontend.oween.software/docs',
       codigo: 'https://github.com/owenunda/activity-tracker-api'
     }
   },
