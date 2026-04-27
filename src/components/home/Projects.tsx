@@ -1,6 +1,6 @@
 import { useInView } from '@/hooks/useInView';
 import projectMicroservices from '@/assets/project-microservices.jpg';
-import dailyRewardApi from '@/assets/dailyRewardApi.png'
+import engliCards from '@/assets/engliCards.png'
 import projectFintech from '@/assets/project-fintech.jpg';
 import projectCache from '@/assets/project-cache.jpg';
 import activityTrackerApiImage from '@/assets/103shots_so.png';
@@ -13,16 +13,20 @@ const projects = [
     description: 'Arquitectura de microservicios escalable con Node.js, Redis, RabbitMQ y PostgreSQL. Maneja 10K+ transacciones diarias.',
     image: projectMicroservices,
     stack: ['Node.js', 'PostgreSQL', 'Redis', 'Docker'],
+    urls: {
+      codigo: '',
+      demo: ''
+    }
   },
   {
-    title: 'Daily Rewards API',
-    description: 'Backend API con sistema de recompensas diarias, cooldowns automáticos con Redis TTL y documentación Swagger completa. Arquitectura limpia y escalable.',
-    image: dailyRewardApi,
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'Redis', 'JWT', 'Swagger'],
+    title: 'Engli-Cards App',
+    description: 'Aplicación móvil para el aprendizaje interactivo del inglés mediante flashcards y ejercicios autoevaluables. Cuenta con seguimiento de progreso en tiempo real, autenticación segura y un panel administrativo completo para gestionar el contenido.',
+    image: engliCards,
+    stack: ['React Native', 'Expo', 'Node.js', 'Express', 'JWT', 'Scrum', 'PostgreSQL', 'Redis'],
     urls: {
-      demo: 'https://daily-reward-production.up.railway.app/',
-      codigo: 'https://github.com/owenunda/daily-rewards-api'
-    }
+      codigo: '',
+      demo: 'https://web.engli.cards.oween.software/'
+    } 
   },
   {
     title: 'Sistema de Caché Distribuido',
