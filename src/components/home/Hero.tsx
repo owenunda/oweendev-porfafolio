@@ -55,30 +55,31 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Scroll indicator */}
-        <a
-          href="#sobre-mi"
-          className="inline-flex flex-col items-center text-muted-foreground hover:text-primary transition-colors duration-300 animate-fade-in-up-delay-3"
-        >
-          <i className="ri-arrow-down-line text-2xl animate-bounce-slow" />
-        </a>
+      </div>
 
-        {/* Tech Stack Pills */}
-        <div className="absolute bottom-8 left-0 right-0 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground animate-fade-in-up-delay-3">
-          <div className="flex items-center gap-2">
-            <i className="ri-terminal-box-line" />
-            <span>Node.js / React Native / NestJS</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <i className="ri-database-2-line" />
-            <span>PostgreSQL / MongoDB / MySQL</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <i className="ri-cloud-line" />
-            <span>Docker / Git / Linux</span>
-          </div>
+      {/* Tech Stack Pills */}
+      <div className="absolute bottom-8 left-0 right-0 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground animate-fade-in-up-delay-3">
+        <div className="flex items-center gap-2">
+          <i className="ri-terminal-box-line" />
+          <span>Node.js / React Native / NestJS</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <i className="ri-database-2-line" />
+          <span>PostgreSQL / MongoDB / MySQL</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <i className="ri-cloud-line" />
+          <span>Docker / Git / Linux</span>
         </div>
       </div>
+
+      {/* Scroll indicator */}
+      <a
+        href="#sobre-mi"
+        className="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 animate-fade-in-up-delay-3 z-20"
+      >
+        <i className="ri-arrow-down-s-line text-3xl animate-bounce" />
+      </a>
     </section>
   );
 }
