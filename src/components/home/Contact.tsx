@@ -17,7 +17,7 @@ const contactInfo = [
   {
     icon: 'ri-map-pin-line',
     label: 'Ubicación',
-    value: 'Colombia',
+    value: 'Medellín, Colombia',
     href: '#',
   },
 ];

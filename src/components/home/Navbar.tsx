@@ -27,7 +27,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-500 ${
         isScrolled
-          ? 'bg-background/95 backdrop-blur-md shadow-navbar'
+          ? 'bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-sm'
           : 'bg-transparent'
       }`}
     >
@@ -35,9 +35,12 @@ export function Navbar() {
         {/* Logo */}
         <a
           href="#inicio"
-          className="flex items-center transition-opacity duration-300 hover:opacity-80"
+          className="flex items-center group"
         >
-          <img src={logoOween} alt="Oween Unda Logo" className="h-12 w-auto" />
+          <div className="relative">
+            <img src={logoOween} alt="Oween Unda Logo" className="h-10 w-auto transition-transform duration-500 group-hover:scale-110" />
+            <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+          </div>
         </a>
 
         {/* Desktop Navigation */}

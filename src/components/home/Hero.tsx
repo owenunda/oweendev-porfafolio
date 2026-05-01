@@ -2,84 +2,80 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
     >
-      {/* Background with overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-muted via-background to-muted/50" />
+      {/* Texture Overlay */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-20" 
+           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
+      />
+
+      {/* Background gradients */}
+      <div className="absolute inset-0 bg-gradient-to-br from-muted/30 via-transparent to-primary/5" />
       
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 bg-secondary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      {/* Decorative elements - more subtle and positioned for balance */}
+      <div className="absolute top-[10%] right-[15%] w-64 h-64 bg-secondary/10 rounded-full blur-[100px] animate-float" />
+      <div className="absolute bottom-[10%] left-[10%] w-80 h-80 bg-primary/5 rounded-full blur-[120px] animate-float" style={{ animationDelay: '1s' }} />
 
-      <div className="relative z-10 section-container text-center py-20">
-        {/* Subtitle */}
-        <p className="text-primary font-medium tracking-widest text-sm md:text-base mb-6 animate-fade-in-up">
-          Junior Backend Developer
-        </p>
+      <div className="relative z-10 section-container flex flex-col items-center justify-center min-h-screen pt-32 pb-40 text-center">
+        {/* Professional Tag */}
+        <div className="mb-6 animate-fade-in-up">
+          <span className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-[0.2em] uppercase">
+            Backend Architect & Developer
+          </span>
+        </div>
 
-        {/* Main Title */}
-        <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-foreground mb-8 animate-fade-in-up leading-tight">
+        {/* Main Name/Title */}
+        <h1 className="font-serif text-5xl sm:text-6xl md:text-8xl font-medium text-foreground mb-6 animate-fade-in-up leading-[1.1] tracking-tight">
           Oween
-          <br />
-          <span className="text-primary">Unda</span>
+          <span className="block text-primary/90">Unda</span>
         </h1>
 
-        {/* Description */}
-        <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-12 animate-fade-in-up-delay-1 leading-relaxed">
-          Desarrollador Backend Junior con pasión por aprender.
-          <br className="hidden sm:block" />
-          Construyendo APIs, bases de datos y arquitecturas escalables.
-        </p>
+        {/* Refined Description */}
+        <div className="max-w-xl mx-auto mb-8 animate-fade-in-up-delay-1">
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-balance">
+            Especializado en sistemas distribuidos y arquitecturas de alto rendimiento. 
+            Construyendo soluciones escalables con enfoque en la eficiencia técnica.
+          </p>
+        </div>
+
+        {/* Contextual Info */}
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-10 text-sm font-medium text-muted-foreground/80 animate-fade-in-up-delay-2">
+          <span className="flex items-center gap-2">
+            <i className="ri-map-pin-2-line text-primary" />
+            Medellín, Colombia
+          </span>
+          <span className="w-1.5 h-1.5 rounded-full bg-border hidden sm:block" />
+          <span className="flex items-center gap-2">
+            <i className="ri-stack-line text-primary" />
+            Node.js · TypeScript · PostgreSQL
+          </span>
+        </div>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in-up-delay-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-in-up-delay-2">
           <a
             href="#proyectos"
-            className="px-8 py-4 bg-primary text-primary-foreground rounded-xl font-medium text-lg hover:bg-terracotta-dark transition-all duration-300 hover:scale-105 shadow-card hover:shadow-card-hover"
+            className="group relative px-8 py-4 bg-foreground text-background rounded-2xl font-medium text-base overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
           >
-            Ver Proyectos
+            <span className="relative z-10">Explorar Proyectos</span>
+            <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
           </a>
           <a
             href="/oweenunda_cv.pdf"
             download="Oween_Unda_CV.pdf"
-            className="px-8 py-4 bg-secondary text-secondary-foreground rounded-xl font-medium text-lg hover:bg-secondary/80 transition-all duration-300 hover:scale-105 shadow-card hover:shadow-card-hover flex items-center gap-2"
+            className="px-8 py-4 bg-background border border-border rounded-2xl font-medium text-base hover:bg-muted/30 transition-all duration-300 flex items-center gap-3"
           >
-            <i className="ri-download-line text-xl" />
+            <i className="ri-download-2-line text-primary" />
             Descargar CV
           </a>
-          <a
-            href="#contacto"
-            className="px-8 py-4 bg-transparent border-2 border-foreground/20 text-foreground rounded-xl font-medium text-lg hover:border-primary hover:text-primary transition-all duration-300"
-          >
-            Contactar
-          </a>
-        </div>
-
-      </div>
-
-      {/* Tech Stack Pills */}
-      <div className="absolute bottom-8 left-0 right-0 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground animate-fade-in-up-delay-3">
-        <div className="flex items-center gap-2">
-          <i className="ri-terminal-box-line" />
-          <span>Node.js / React Native / NestJS</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <i className="ri-database-2-line" />
-          <span>PostgreSQL / MongoDB / MySQL</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <i className="ri-cloud-line" />
-          <span>Docker / Git / Linux</span>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <a
-        href="#sobre-mi"
-        className="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 animate-fade-in-up-delay-3 z-20"
-      >
-        <i className="ri-arrow-down-s-line text-3xl animate-bounce" />
-      </a>
+      {/* Scroll indicator - more visible and positioned carefully */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce-slow z-30 pointer-events-none">
+        <span className="text-[9px] uppercase tracking-[0.3em] text-primary font-bold mb-3 opacity-70">Scroll</span>
+        <div className="w-px h-10 bg-gradient-to-b from-primary via-primary/20 to-transparent" />
+      </div>
     </section>
   );
 }

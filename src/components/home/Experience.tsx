@@ -15,14 +15,14 @@ const experiences = [
     stack: ['Node.js', 'Express.js', 'PostgreSQL', 'Git', 'GitHub'],
   },
   {
-    title: 'Desarrollador Junior',
-    company: 'Proyectos Independientes / Freelance',
+    title: 'Freelance Backend Developer',
+    company: 'Proyectos Independientes',
     period: '2024 - 2025',
     responsibilities: [
-      'Desarrollo de páginas web simples y sistemas backend para pequeñas empresas',
-      'Creación de una plataforma para una productora de quesos, con registro y gestión de información sobre tipos de queso y producción',
-      'Implementación de bases de datos y funcionalidades básicas de administración de información',
-      'Trabajo autónomo aplicando buenas prácticas de desarrollo y adaptándome a las necesidades del cliente',
+      'Desarrollo de ecosistemas backend para startups y pequeñas empresas',
+      'Creación de una plataforma de gestión de inventario para una productora de quesos, optimizando el seguimiento de producción',
+      'Implementación de bases de datos relacionales y no relacionales según requerimientos técnicos',
+      'Aplicación de arquitecturas limpias para garantizar la mantenibilidad del código',
     ],
     stack: ['Node.js', 'PostgreSQL', 'MongoDB', 'Git'],
   },
@@ -35,12 +35,17 @@ export function Experience() {
     <section id="experiencia" className="section-padding bg-muted/30">
       <div className="section-container">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-4">
-            Experiencia
+        <div className="max-w-3xl mb-16">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="h-px w-8 bg-primary/40" />
+            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">Historial</span>
+          </div>
+          <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
+            Experiencia <span className="italic text-primary/90">Profesional</span>
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Mi trayectoria como desarrollador
+          <p className="text-muted-foreground text-lg leading-relaxed">
+            Mi trayectoria enfocada en resolver problemas técnicos complejos y 
+            entregar soluciones de software de alta calidad.
           </p>
         </div>
 

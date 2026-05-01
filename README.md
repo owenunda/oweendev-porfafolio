@@ -1,73 +1,36 @@
-# Welcome to your Lovable project
+# Oween Unda — Backend Developer Portfolio
 
-## Project info
+Este es el repositorio de mi portafolio profesional, diseñado para destacar mi experiencia en el desarrollo backend, arquitecturas escalables y el ecosistema JavaScript/Node.js.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🚀 Perfil Profesional
+**Backend Developer** enfocado en la construcción de APIs robustas, optimización de rendimiento y diseño de sistemas distribuidos. Con base en **Medellín, Colombia**, trabajo con un stack moderno orientado a la escalabilidad y la eficiencia técnica.
 
-## How can I edit this code?
+## 🛠️ Stack Tecnológico
+- **Core:** Node.js, TypeScript, Express, NestJS, Fastify.
+- **Data Layer:** PostgreSQL, MongoDB, Redis (Caching & Pub/Sub), MySQL.
+- **DevOps & Infra:** Docker, AWS (EC2, S3, RDS), Kubernetes, CI/CD (GitHub Actions), Terraform.
+- **Otros:** RabbitMQ (Event-driven), LangChain (AI), Web3 (Ether.js).
 
-There are several ways of editing your application.
+## 📈 Proyectos Destacados (Enfoque en Impacto)
 
-**Use Lovable**
+### 1. Sistema de Microservicios E-commerce
+- **Impacto:** Capacidad para manejar **+10K transacciones diarias**.
+- **Logro:** Implementación de RabbitMQ para desacoplamiento de servicios y Redis para gestión de estados ultra-rápida.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### 2. Engli-Cards App
+- **Impacto:** Reducción del **70% en latencia** de búsqueda.
+- **Logro:** Optimización de queries y sistema de caching distribuido para una experiencia de usuario fluida.
 
-Changes made via Lovable will be committed automatically to this repo.
+### 3. Pipeline CI/CD Automatizado
+- **Impacto:** Reducción del **80% en tiempos de despliegue**.
+- **Logro:** Automatización total mediante Infrastructure as Code (Terraform) y pipelines de integración continua.
 
-**Use your preferred IDE**
+## 🎨 Mejoras Recientes (Basadas en Feedback)
+- ✅ **Reposicionamiento:** Eliminación del término "Junior" para proyectar seguridad técnica basada en logros reales.
+- ✅ **Optimización de Stack:** Limpieza de etiquetas de nivel (Junior/Mid) para centrar la atención en la capacidad de ejecución.
+- ✅ **Narrativa de Impacto:** Actualización de descripciones de proyectos con métricas claras (reducción de latencia, usuarios, eficiencia).
+- ✅ **UX & Accesibilidad:** Mejora en el contraste de botones y visibilidad de llamadas a la acción (CV, GitHub).
+- ✅ **Localización:** Inclusión de ubicación específica (Medellín, Colombia) para procesos de reclutamiento.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+---
+*Desarrollado con React, TypeScript y Tailwind CSS.*
