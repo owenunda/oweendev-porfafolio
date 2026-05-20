@@ -1,5 +1,5 @@
 import { useInView } from '@/hooks/useInView';
-import projectMicroservices from '@/assets/project-microservices.jpg';
+import projectTrafficMonitor from '@/assets/ControlTraffic.png';
 import engliCards from '@/assets/engliCards.png'
 import projectFintech from '@/assets/project-fintech.jpg';
 import projectCache from '@/assets/project-cache.jpg';
@@ -9,13 +9,13 @@ import projectMonitoring from '@/assets/project-monitoring.jpg';
 
 const projects = [
   {
-    title: 'Sistema de Microservicios E-commerce',
-    description: 'Arquitectura escalable orientada a eventos. Implementé RabbitMQ para mensajería asíncrona y Redis para optimización de estados, logrando procesar más de 10K transacciones diarias con alta disponibilidad.',
-    image: projectMicroservices,
-    stack: ['Node.js', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Docker'],
+    title: 'Azure Traffic Monitor',
+    description: 'Monitoreo de tráfico IoT en tiempo real. Arquitectura Serverless escalable a miles de sensores. Eficiencia de costos con modelo basado en eventos (Event Grid + Functions) y baja latencia para visualización inmediata con SignalR.',
+    image: projectTrafficMonitor,
+    stack: ['Azure IoT', 'Stream Analytics', 'Azure Functions', 'Event Grid', 'SignalR', 'Node.js'],
     urls: {
-      codigo: '',
-      demo: ''
+      codigo: 'https://github.com/owenunda/fa_procesar_alerta',
+      demo: 'https://ashy-bay-0f80d1a10.7.azurestaticapps.net/'
     }
   },
   {
@@ -26,7 +26,7 @@ const projects = [
     urls: {
       codigo: '',
       demo: 'https://web.engli.cards.oween.software/'
-    } 
+    }
   },
   {
     title: 'Caché Distribuido & Alta Disponibilidad',
@@ -82,11 +82,10 @@ export function Projects() {
           {projects.map((project, index) => (
             <article
               key={index}
-              className={`group bg-card rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-500 hover:scale-[1.02] ${
-                isInView 
-                  ? 'opacity-100 translate-y-0' 
+              className={`group bg-card rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-500 hover:scale-[1.02] ${isInView
+                  ? 'opacity-100 translate-y-0'
                   : 'opacity-0 translate-y-8'
-              }`}
+                }`}
               style={{
                 transitionDelay: isInView ? `${index * 100}ms` : '0ms',
               }}
@@ -143,7 +142,7 @@ export function Projects() {
                       Próximamente
                     </button>
                   )}
-                  
+
                   {project.urls?.codigo ? (
                     <a
                       href={project.urls.codigo}
