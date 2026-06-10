@@ -51,15 +51,15 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        terracotta: {
-          DEFAULT: "hsl(var(--terracotta))",
-          dark: "hsl(var(--terracotta-dark))",
+        ceroiaBlue: {
+          DEFAULT: "hsl(var(--ceroia-blue))",
+          dark: "hsl(var(--ceroia-blue-dark))",
         },
-        beige: {
-          gold: "hsl(var(--beige-gold))",
-          light: "hsl(var(--beige-light))",
-        },
-        carbon: "hsl(var(--carbon))",
+        ceroiaNavy: "hsl(var(--ceroia-navy))",
+        ceroiaSilver: "hsl(var(--ceroia-silver))",
+        ceroiaGray: "hsl(var(--ceroia-gray))",
+        ceroiaSkin: "hsl(var(--ceroia-skin))",
+        ceroiaLight: "hsl(var(--ceroia-light))",
       },
       borderRadius: {
         lg: "var(--radius)",

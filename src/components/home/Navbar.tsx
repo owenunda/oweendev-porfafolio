@@ -15,6 +15,12 @@ export function Navbar() {
   const { t, i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return document.documentElement.classList.contains('dark');
+    }
+    return false;
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,9 +31,23 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDark]);
+
   const toggleLanguage = () => {
     const newLang = i18n.language === 'es' ? 'en' : 'es';
     i18n.changeLanguage(newLang);
+  };
+
+  const toggleDarkMode = () => {
+    setIsDark(!isDark);
   };
 
   return (
@@ -50,8 +70,8 @@ export function Navbar() {
           </div>
         </a>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-8">
+        {/* Desktop Navigation - Centered */}
+        <ul className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -64,23 +84,36 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Language Toggle */}
-        <button
-          onClick={toggleLanguage}
-          className="px-3 py-1.5 rounded-lg border border-border text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-300"
-          aria-label="Toggle language"
-        >
-          {i18n.language === 'es' ? 'EN' : 'ES'}
-        </button>
+        {/* Right Side Controls */}
+        <div className="flex items-center gap-2">
+          {/* Language & Dark Mode Toggle */}
+          <div className="flex items-center gap-1">
+            <button
+              onClick={toggleLanguage}
+              className="px-2 py-1.5 rounded-lg border border-border text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-300"
+              aria-label="Toggle language"
+            >
+              {i18n.language === 'es' ? 'EN' : 'ES'}
+            </button>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden w-10 h-10 flex items-center justify-center text-foreground"
-          aria-label="Toggle menu"
-        >
-          <i className={`ri-${isMobileMenuOpen ? 'close' : 'menu'}-line text-2xl`} />
-        </button>
+            <button
+              onClick={toggleDarkMode}
+              className="w-8 h-8 flex items-center justify-center rounded-lg border border-border hover:border-primary hover:text-primary transition-colors duration-300"
+              aria-label="Toggle dark mode"
+            >
+              <i className={`${isDark ? 'ri-sun-line' : 'ri-moon-line'} text-base`} />
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden w-10 h-10 flex items-center justify-center text-foreground"
+            aria-label="Toggle menu"
+          >
+            <i className={`ri-${isMobileMenuOpen ? 'close' : 'menu'}-line text-2xl`} />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}

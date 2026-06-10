@@ -89,27 +89,45 @@
     "items": [
       {
         "title": "Azure Traffic Monitor",
-        "description": "Real-time IoT monitoring system for a logistics company. Serverless architecture that scales based on sensor count, with immediate visualization for decision-making."
+        "description": "High-performance serverless backend system for real-time reactive traffic alert processing. Event-driven architecture that detects vehicular congestion anomalies and distributes them instantly via WebSockets.",
+        "problem": "Traditional monitoring systems had 5-15 minute delays in alerts, cost $50K/month in infrastructure, and couldn't scale beyond 100 sensors without significant code changes.",
+        "solution": "100% reactive architecture: IoT Sensors → IoT Hub → Stream Analytics → Blob Storage → Event Grid → Azure Functions (Durable) → SignalR → Dashboard. Implemented durable orchestration for workflow control, cooldown system with max 3 consecutive executions, and real-time WebSocket communication.",
+        "impact": "Scalability from 1 to 10,000 sensors without code changes. 95% reduction in projected costs via FinOps pattern (pay only for milliseconds of processing). Alerts in seconds from detection to dashboard. Passwordless security with Managed Identity and RBAC."
       },
       {
         "title": "Engli-Cards App",
-        "description": "Educational platform developed for a language learning startup. Flashcard system with real-time synchronization and ultra-fast search, reducing latency by 70%."
+        "description": "Educational mobile app for interactive English learning through digital flashcards, practical exercises and user progress tracking.",
+        "problem": "Traditional language learning methods (rote memorization, physical cards) have low retention and high abandonment. Students need interactive tools with immediate feedback and progress measurement.",
+        "solution": "Mobile app with React Native + Expo, Node.js/Express backend, PostgreSQL for persistence, Redis for real-time caching. Implemented interactive flashcards with sequential/random mode, multiple choice and fill-in-the-blank exercises, and performance statistics dashboard.",
+        "impact": "Load time reduced to <3 seconds. Exercise response in <2 seconds. Supports 300+ concurrent users. Progress system with success percentage and practice history."
       },
       {
         "title": "Applai",
-        "description": "AI-powered job search assistant. Rewrites your resume for any job posting in 30 seconds, ATS-optimized, helps you get more interviews."
+        "description": "AI-powered job search assistant. Rewrites your resume for any job posting in 30 seconds, ATS-optimized, helps you get more interviews.",
+        "problem": "Job seekers spend 30-90 minutes manually adapting CVs. 75% of CVs are rejected by ATS before reaching humans. Need a fast way to customize CVs without wasting time.",
+        "solution": "Architecture with Next.js 14 (App Router), MiniMax API integration for AI-powered CV generation. Flow: user pastes job description → uploads CV → AI analyzes requirements → generates optimized CV in 30s. Stripe for subscriptions, Clerk for auth, Supabase for persistence.",
+        "impact": "Job description processing with semantic embedding to match user experience. Automatic keyword optimization to pass ATS filters. PDF and DOCX export."
       },
       {
         "title": "Activity Tracker API",
-        "description": "Event analysis engine for a fitness platform. Processes millions of records with efficient aggregations, reducing query times by 60%."
+        "description": "Node.js + Express + TypeScript backend to register, query, analyze and clean user or system activity events. Simulates real-world logging and analytics systems for auditing and monitoring.",
+        "problem": "Need to design professional REST APIs, advanced MongoDB usage (not just CRUD), production thinking with data retention and performance, and proper error handling for scalable systems.",
+        "solution": "Scalable backend with Express and TypeScript following MVC architecture. MongoDB with Mongoose for flexible event modeling. Aggregation Pipeline for real-time statistics. Dynamic queries with filters by type, user and date range. Automatic retention system.",
+        "impact": "Event logging: Login/Logout, Errors, User Registration, Interactions (clicks, views), API calls. Supports filtering by type, userId, date range. Aggregated statistics by type and day. Configurable retention rules."
       },
       {
         "title": "CeroIA",
-        "description": "AI-powered photographic certification system. Generates immutable SHA-256 hash signatures to guarantee image authenticity against fraud, deepfakes, and legal use."
+        "description": "AI-powered photographic certification system. Generates immutable SHA-256 hash signatures to guarantee image authenticity against fraud, deepfakes, and legal use.",
+        "problem": "Image fraud costs millions to insurers. In 2026, altering photos is trivial (Photoshop, deepfakes). 63% don't trust press photos. Without verifiable certificate, photos lose evidentiary value in court.",
+        "solution": "Mobile app with direct capture from sensor (gallery blocked). Instant SHA-256 hash after shutter, GPS coordinates sealed in chain, atomic sensor timestamp. Triple redundancy in security. Immutable cryptographic chain of custody.",
+        "impact": "Capture → hash → certification in under 1 second. Integrity verification of bits, timestamp and location. Use cases: insurers (false claims), press (chain of custody), legal (digital forensics), real estate (property audits)."
       },
       {
         "title": "Observability & Monitoring",
-        "description": "Proactive monitoring stack for microservices architectures. Intelligent alerts and real-time dashboards to ensure 99.9% availability."
+        "description": "Proactive monitoring stack for microservices architectures. Intelligent alerts and real-time dashboards to ensure 99.9% availability.",
+        "problem": "Microservices architecture with 15+ services. Without observability, incidents took 2-4 hours to detect. Downtime cost $50K/hour in lost revenue.",
+        "solution": "ELK + Grafana + Prometheus stack. Custom dashboards per service, SLO-based alerts with automatic escalation. Centralized logging with trace correlation.",
+        "impact": "MTTR reduced from 3h to 15min average. 99.95% uptime achieved. Predictive alerts detect 80% of issues before impacting users."
       }
     ]
   },

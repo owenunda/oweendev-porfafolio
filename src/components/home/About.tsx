@@ -1,10 +1,22 @@
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useInView } from '@/hooks/useInView';
-import developerProfile from '@/assets/undraw_programming.svg';
+import nocheImage from '@/assets/noche.jpeg';
+import diaImage from '@/assets/dia.jpeg';
 
 export function About() {
   const { t } = useTranslation();
   const { ref, isInView } = useInView({ threshold: 0.1 });
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'));
+    const observer = new MutationObserver(() => {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="sobre-mi" className="section-padding bg-background">
@@ -25,18 +37,12 @@ export function About() {
             <div className="relative z-10">
               <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-muted group">
                 <img
-                  src={developerProfile}
+                  src={isDark ? nocheImage : diaImage}
                   alt="Oween Unda - Backend Developer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
-
-              {/* Floating Stat/Label */}
-              <div className="absolute -right-6 -bottom-6 bg-background p-6 rounded-2xl shadow-xl border border-border animate-float z-20 hidden md:block">
-                <span className="block text-3xl font-bold text-primary mb-1">80%</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('about.backendFocus')}</span>
               </div>
             </div>
 

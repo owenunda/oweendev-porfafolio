@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Japanese Minimalist Palette */
+    /* CeroIA Palette - Light Mode */
     --background: 40 33% 97%;
     --foreground: 0 0% 17%;
 
@@ -14,36 +14,37 @@
     --popover: 40 33% 97%;
     --popover-foreground: 0 0% 17%;
 
-    /* Primary: Terracotta/Coral */
-    --primary: 12 43% 58%;
+    /* Primary: CeroIA Blue */
+    --primary: 211 100% 40%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Beige/Gold */
-    --secondary: 30 47% 65%;
+    /* Secondary: Silver/Gray */
+    --secondary: 220 9% 65%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 30 20% 90%;
+    --muted: 30 10% 88%;
     --muted-foreground: 0 0% 40%;
 
-    --accent: 30 47% 65%;
+    --accent: 220 9% 65%;
     --accent-foreground: 0 0% 17%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 30 20% 88%;
-    --input: 30 20% 88%;
-    --ring: 12 43% 58%;
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 211 100% 40%;
 
     --radius: 1rem;
 
-    /* Custom Colors */
-    --terracotta: 12 43% 58%;
-    --terracotta-dark: 12 43% 48%;
-    --beige-gold: 30 47% 65%;
-    --beige-light: 30 30% 90%;
-    --carbon: 0 0% 17%;
-    --gray-medium: 0 0% 40%;
+    /* Custom Colors - CeroIA Palette */
+    --ceroia-blue: 211 100% 40%;
+    --ceroia-blue-dark: 211 100% 32%;
+    --ceroia-navy: 225 32% 18%;
+    --ceroia-silver: 220 9% 65%;
+    --ceroia-gray: 220 8% 44%;
+    --ceroia-skin: 24 100% 78%;
+    --ceroia-light: 30 10% 88%;
 
     /* Shadows */
     --shadow-subtle: 0 2px 10px -2px hsl(0 0% 0% / 0.08);
@@ -53,23 +54,42 @@
   }
 
   .dark {
-    --background: 0 0% 17%;
-    --foreground: 40 33% 97%;
-    --card: 0 0% 22%;
-    --card-foreground: 40 33% 97%;
-    --popover: 0 0% 22%;
-    --popover-foreground: 40 33% 97%;
-    --primary: 12 43% 58%;
+    /* CeroIA Palette - Dark Mode */
+    --background: 225 32% 10%;
+    --foreground: 220 14% 96%;
+
+    --card: 225 28% 14%;
+    --card-foreground: 220 14% 96%;
+
+    --popover: 225 28% 14%;
+    --popover-foreground: 220 14% 96%;
+
+    /* Primary: CeroIA Blue */
+    --primary: 211 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 30 47% 65%;
+
+    /* Secondary: Silver/Gray */
+    --secondary: 220 9% 55%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 25%;
-    --muted-foreground: 0 0% 70%;
-    --accent: 30 47% 65%;
-    --accent-foreground: 40 33% 97%;
-    --border: 0 0% 30%;
-    --input: 0 0% 30%;
-    --ring: 12 43% 58%;
+
+    --muted: 225 20% 22%;
+    --muted-foreground: 220 9% 65%;
+
+    --accent: 220 9% 55%;
+    --accent-foreground: 220 14% 96%;
+
+    --border: 225 20% 25%;
+    --input: 225 20% 25%;
+    --ring: 211 100% 50%;
+
+    /* Custom Colors - Dark Mode */
+    --ceroia-blue: 211 100% 50%;
+    --ceroia-blue-dark: 211 100% 40%;
+    --ceroia-navy: 225 32% 18%;
+    --ceroia-silver: 220 9% 55%;
+    --ceroia-gray: 220 8% 60%;
+    --ceroia-skin: 24 100% 75%;
+    --ceroia-light: 225 20% 22%;
   }
 }
 
@@ -164,28 +184,45 @@
     text-wrap: balance;
   }
 
-  .bg-beige-light {
-    background-color: hsl(30 30% 90%);
+  .bg-ceroia-blue {
+    background-color: hsl(var(--ceroia-blue));
   }
 
-  .text-carbon {
-    color: hsl(0 0% 17%);
+  .bg-ceroia-navy {
+    background-color: hsl(var(--ceroia-navy));
   }
 
-  .bg-terracotta {
-    background-color: hsl(12 43% 58%);
+  .text-ceroia-blue {
+    color: hsl(var(--ceroia-blue));
   }
 
-  .bg-terracotta-dark {
-    background-color: hsl(12 43% 48%);
+  .border-ceroia-blue {
+    border-color: hsl(var(--ceroia-blue));
   }
 
-  .text-terracotta {
-    color: hsl(12 43% 58%);
+  /* Custom scrollbar for modal */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
   }
 
-  .border-terracotta {
-    border-color: hsl(12 43% 58%);
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Firefox scrollbar */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) hsl(var(--muted));
   }
 }
 

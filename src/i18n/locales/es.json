@@ -89,27 +89,45 @@
     "items": [
       {
         "title": "Azure Traffic Monitor",
-        "description": "Sistema de monitoreo IoT en tiempo real para una empresa de logística. Arquitectura serverless que escala según la cantidad de sensores, con visualización inmediata para toma de decisiones."
+        "description": "Sistema backend serverless de alto rendimiento para el procesamiento reactivo de alertas de tráfico en tiempo real. Arquitectura orientada a eventos que detecta anomalías de congestión y las distribuye instantáneamente via WebSockets.",
+        "problem": "Los sistemas tradicionales de monitoreo vehicular generaban delays de 5-15 minutos en alertas, costaban $50K/mes en infraestructura, y no escalaban más allá de 100 sensores sin cambios de código significativos.",
+        "solution": "Arquitectura 100% reactiva: Sensores IoT → IoT Hub → Stream Analytics → Blob Storage → Event Grid → Azure Functions (Durable) → SignalR → Dashboard. Implementé orchestación durable para control de flujo, cooldown system con máximo 3 ejecuciones consecutivas, y comunicación WebSocket en tiempo real.",
+        "impact": "Escalabilidad de 1 a 10,000 sensores sin cambios de código. Reducción del 95% en costos proyectados mediante patrón FinOps (solo paga por milisegundos de procesamiento). Alertas en segundos desde detección hasta dashboard. Seguridad passwordless con Managed Identity y RBAC."
       },
       {
         "title": "Engli-Cards App",
-        "description": "Plataforma educativa desarrollada para una startup de idiomas. Sistema de flashcards con sincronización en tiempo real y búsqueda ultrarrápida, reduciendo latencia en un 70%."
+        "description": "Aplicación móvil educativa para el aprendizaje interactivo del inglés mediante tarjetas digitales (flashcards), ejercicios prácticos y seguimiento del progreso del usuario.",
+        "problem": "Los métodos tradicionales de aprendizaje de idiomas (memorización repetitiva, tarjetas físicas) tienen baja retención y alto abandono. Los estudiantes necesitan herramientas interactivas que ofrezcan retroalimentación inmediata y midan su progreso.",
+        "solution": "App móvil con React Native + Expo, backend en Node.js/Express, PostgreSQL para persistencia, Redis para caché en tiempo real. Implementé flashcards interactivas con modo secuencial/aleatorio, ejercicios de selección múltiple y completar espacios, y dashboard de estadísticas de rendimiento.",
+        "impact": "Tiempo de carga reducido a <3 segundos. Respuesta de ejercicios en <2 segundos. Soporta 300+ usuarios concurrentes. Sistema de progreso con porcentaje de aciertos y historial de práctica."
       },
       {
         "title": "Applai",
-        "description": "Asistente AI para búsqueda de empleo. Reescribe tu CV para cualquier oferta en 30 segundos, optimiza para ATS y te ayuda a conseguir más entrevistas."
+        "description": "Asistente AI para búsqueda de empleo. Reescribe tu CV para cualquier oferta en 30 segundos, optimiza para ATS y te ayuda a conseguir más entrevistas.",
+        "problem": "Los buscadores de empleo pasan 30-90 minutos adaptando CVs manualmente. El 75% de CVs son rechazados por ATS antes de llegar a humanos. Se necesita una forma rápida de personalizar CVs sin perder tiempo.",
+        "solution": "Arquitectura con Next.js 14 (App Router), integración con MiniMax API para generación de CVs con IA. Flujo: usuario pega job description → sube CV → IA analiza requisitos → genera CV optimizado en 30s. Stripe para suscripciones, Clerk para auth, Supabase para persistencia.",
+        "impact": "Procesamiento de job descriptions con embedding semántico para match con experiencia del usuario. Optimización automática de keywords para pasar filtros ATS. Exportación a PDF y DOCX."
       },
       {
         "title": "Activity Tracker API",
-        "description": "Motor de análisis de eventos para una plataforma de fitness. Procesa millones de registros con agregaciones eficientes, reduciendo tiempos de consulta en un 60%."
+        "description": "Backend en Node.js + Express + TypeScript para registrar, consultar, analizar y limpiar eventos de actividad de usuarios o sistemas. Simula sistemas reales de logging y analítica para auditoría y monitoreo.",
+        "problem": "Necesidad de diseñar APIs REST profesionales, uso avanzado de MongoDB (no solo CRUD), pensamiento de producción con retención de datos y performance, y buen manejo de errores para sistemas escalables.",
+        "solution": "Backend escalable con Express y TypeScript siguiendo arquitectura MVC. MongoDB con Mongoose para modelado flexible de eventos. Aggregation Pipeline para estadísticas en tiempo real. Queries dinámicas con filtros por tipo, usuario y rango de fechas. Sistema de retención automático.",
+        "impact": "Registro de eventos: Login/Logout, Errores, Registro de usuarios, Interacciones (clicks, views), API calls. Soporta filtrado por tipo, userId, rango de fechas. Estadísticas agregadas por tipo y día. Reglas de retención configurables."
       },
       {
         "title": "CeroIA",
-        "description": "Sistema de certificación fotográfica con criptografía. Genera firmas hash SHA-256 inmutables para garantizar autenticidad de imágenes contra fraude, deepfakes y uso legal."
+        "description": "Sistema de certificación fotográfica con criptografía. Genera firmas hash SHA-256 inmutables para garantizar autenticidad de imágenes contra fraude, deepfakes y uso legal.",
+        "problem": "Fraude con imágenes cuesta millones a aseguradoras. En 2026, alterar fotos es trivial (Photoshop, deepfakes). El 63% no confía en fotos de prensa. Sin certificado verificable, fotos pierden valor probatorio en juicios.",
+        "solution": "App mobile con captura directa desde el sensor (bloqueo de galería). Hash SHA-256 instantáneo tras obturación, coordenadas GPS selladas en la cadena, timestamp atómico del sensor. Triple redundancia en seguridad. Cadena de custodia criptográfica inmutable.",
+        "impact": "Captura → hash → certificación en menos de 1 segundo. Verificación de integridad de bits, timestamp y ubicación. Uso casos: aseguradoras (reclamaciones falsas), prensa (cadena de custodia), legal (peritaje digital), bienes raíces (auditorías patrimoniales)."
       },
       {
         "title": "Observabilidad & Monitoreo",
-        "description": "Stack de monitoreo proactivo para arquitecturas de microservicios. Alertas inteligentes y dashboards en tiempo real para garantizar disponibilidad del 99.9%."
+        "description": "Stack de monitoreo proactivo para arquitecturas de microservicios. Alertas inteligentes y dashboards en tiempo real para garantizar disponibilidad del 99.9%.",
+        "problem": "Arquitectura de microservicios con 15+ servicios. Sin observabilidad, incidentes tomaban 2-4 horas en detectarse. Downtime costaba $50K/hora en lost revenue.",
+        "solution": "Stack ELK + Grafana + Prometheus. Dashboards custom por servicio, alertas basadas en SLOs con escalamiento automático. Logging centralizado con correlación de trazas.",
+        "impact": "MTTR reducido de 3h a 15min promedio. 99.95% uptime logrado. Alertas predictivas detectan 80% de problemas antes de impactar usuarios."
       }
     ]
   },

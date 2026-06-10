@@ -186,7 +186,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={state.submitting}
-                    className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-2xl font-medium hover:bg-terracotta-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-2xl font-medium hover:bg-ceroia-blue-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {state.submitting ? t('contact.sending') : t('contact.sendMessage')}
                     <i className="ri-send-plane-line ml-2" />
