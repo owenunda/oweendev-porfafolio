@@ -1,35 +1,16 @@
+import { useTranslation } from 'react-i18next';
 import { useInView } from '@/hooks/useInView';
 
-const experiences = [
-  {
-    title: 'Desarrollador Backend',
-    company: 'Aurobits Solutions – Medellín, Colombia',
-    period: 'May 2025 - Presente',
-    responsibilities: [
-      'Desarrollo del backend de un sistema de facturación flexible y modular utilizando Node.js y Express.js',
-      'Creación de una API RESTful para gestionar productos, clientes, ventas, pagos y reportes',
-      'Implementación de autenticación de usuarios, configuración de impuestos y descuentos, y soporte para distintos tipos de facturas',
-      'Integración con bases de datos PostgreSQL, optimizando consultas y rendimiento',
-      'Colaboración en equipo aplicando buenas prácticas de desarrollo y control de versiones con Git/GitHub',
-    ],
-    stack: ['Node.js', 'Express.js', 'PostgreSQL', 'Git', 'GitHub'],
-  },
-  {
-    title: 'Freelance Backend Developer',
-    company: 'Proyectos Independientes',
-    period: '2024 - 2025',
-    responsibilities: [
-      'Desarrollo de ecosistemas backend para startups y pequeñas empresas',
-      'Creación de una plataforma de gestión de inventario para una productora de quesos, optimizando el seguimiento de producción',
-      'Implementación de bases de datos relacionales y no relacionales según requerimientos técnicos',
-      'Aplicación de arquitecturas limpias para garantizar la mantenibilidad del código',
-    ],
-    stack: ['Node.js', 'PostgreSQL', 'MongoDB', 'Git'],
-  },
-];
-
 export function Experience() {
+  const { t } = useTranslation();
   const { ref, isInView } = useInView({ threshold: 0.1 });
+
+  const jobs = t('experience.jobs', { returnObjects: true }) as Array<{
+    title: string;
+    company: string;
+    period: string;
+    responsibilities: string[];
+  }>;
 
   return (
     <section id="experiencia" className="section-padding bg-muted/30">
@@ -38,14 +19,13 @@ export function Experience() {
         <div className="max-w-3xl mb-16">
           <div className="flex items-center gap-4 mb-4">
             <div className="h-px w-8 bg-primary/40" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">Historial</span>
+            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">{t('experience.subtitle')}</span>
           </div>
           <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
-            Experiencia <span className="italic text-primary/90">Profesional</span>
+            {t('experience.title')}
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Mi trayectoria enfocada en resolver problemas técnicos complejos y 
-            entregar soluciones de software de alta calidad.
+            {t('experience.description')}
           </p>
         </div>
 
@@ -57,7 +37,7 @@ export function Experience() {
           {/* Vertical Line */}
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border md:-translate-x-0.5" />
 
-          {experiences.map((exp, index) => {
+          {jobs.map((exp, index) => {
             const isLeft = index % 2 === 0;
 
             return (
@@ -87,7 +67,7 @@ export function Experience() {
                       {exp.period}
                     </span>
 
-                    {/* Title & Company */}
+                    {/* Title& Company */}
                     <h3 className="font-serif text-xl font-medium text-foreground mb-1">
                       {exp.title}
                     </h3>
@@ -110,7 +90,7 @@ export function Experience() {
 
                     {/* Stack */}
                     <div className="flex flex-wrap gap-2">
-                      {exp.stack.map((tech, i) => (
+                      {['Node.js', 'Express.js', 'PostgreSQL', 'Git', 'GitHub', 'MongoDB'].map((tech, i) => (
                         <span
                           key={i}
                           className="px-2 py-1 bg-muted text-muted-foreground text-xs rounded-md"

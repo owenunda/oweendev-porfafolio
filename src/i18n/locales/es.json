@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "inicio": "Inicio",
+    "sobre-mi": "Sobre mí",
+    "proyectos": "Proyectos",
+    "habilidades": "Habilidades",
+    "experiencia": "Experiencia",
+    "contacto": "Contacto"
+  },
+  "hero": {
+    "tag": "Software Developer",
+    "scroll": "Scroll",
+    "explorarProyectos": "Explorar Proyectos",
+    "description": "Construyo soluciones tecnológicas personalizadas según las necesidades de cada cliente. Desde APIs robustas hasta interfaces intuitivas, siempre enfocado en entregar resultados que impulsen su negocio.",
+    "location": "Medellín, Colombia",
+    "techStack": "Node.js · TypeScript · React"
+  },
+  "about": {
+    "title": "Sobre Mí",
+    "subtitle": "Trayectoria",
+    "heading": "Desarrollador Full Stack Orientado a Soluciones",
+    "p1": "Soy un desarrollador apasionado por crear soluciones tecnológicas que realmente resuelven problemas. No solo me enfoco en escribir código limpio, sino en entender el contexto del negocio para entregar exactamente lo que cada cliente necesita.",
+    "p2": "Mi enfoque es full stack: desde el diseño de arquitecturas backend escalables con Node.js y TypeScript, hasta interfaces de usuario intuitivas con React. Cada proyecto lo abordo buscando la mejor solución, no la más compleja.",
+    "p3": "Creo firmemente que la tecnología es un medio para resolver problemas reales. Por eso me esfuerzo en escuchar, entender y traducir las necesidades del cliente en soluciones prácticas y eficientes.",
+    "backendFocus": "Enfoque en Soluciones",
+    "specialties": {
+      "apiDev": "Desarrollo de APIs",
+      "apiDetail": "RESTful & Socket.io",
+      "databases": "Bases de datos",
+      "dbDetail": "SQL & NoSQL",
+      "versionControl": "React & React Native",
+      "vcDetail": "Desarrollo frontend",
+      "cleanArch": "Arquitectura Escalable",
+      "cleanArchDetail": "Código escalable"
+    }
+  },
+  "skills": {
+    "title": "Stack Tecnológico",
+    "subtitle": "Especialización",
+    "description": "Utilizo herramientas modernas y probadas para construir soluciones que se adapten a las necesidades específicas de cada proyecto.",
+    "categories": {
+      "backend": "Backend",
+      "backendEmphasis": "Node.js & TypeScript",
+      "databases": "Bases de Datos",
+      "databasesEmphasis": "PostgreSQL & MongoDB",
+      "infrastructure": "Infraestructura",
+      "infrastructureEmphasis": "Docker & Cloud",
+      "ecosystem": "Frontend",
+      "ecosystemEmphasis": "React & Next.js"
+    }
+  },
+  "experience": {
+    "title": "Experiencia Profesional",
+    "subtitle": "Historial",
+    "description": "Mi trayectoria enfocada en resolver problemas técnicos complejos y entregar soluciones de software de alta calidad.",
+    "jobs": [
+      {
+        "title": "Desarrollador Full Stack",
+        "company": "Aurobits Solutions – Medellín, Colombia",
+        "period": "May 2025 - Presente",
+        "responsibilities": [
+          "Desarrollo de soluciones backend y frontend para sistemas de facturación, adaptándome a los requerimientos específicos del cliente",
+          "Creación de APIs RESTful para gestionar productos, clientes, ventas, pagos y reportes",
+          "Implementación de interfaces de usuario intuitivas y funcionales",
+          "Integración con bases de datos PostgreSQL, optimizando consultas y rendimiento",
+          "Colaboración cercana con el equipo para entender y resolver las necesidades del negocio"
+        ]
+      },
+      {
+        "title": "Freelance Full Stack Developer",
+        "company": "Proyectos Independientes",
+        "period": "2024 - 2025",
+        "responsibilities": [
+          "Desarrollo de soluciones completas para startups y pequeñas empresas",
+          "Creación de una plataforma de gestión de inventario para una productora de quesos, optimizando el seguimiento de producción según sus procesos",
+          "Implementación de sistemas a medida que se adaptan a los flujos de trabajo del cliente",
+          "Aplicación de arquitecturas limpias para garantizar la mantenibilidad y escalabilidad"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Proyectos",
+    "description": "Soluciones desarrolladas según las necesidades específicas de cada cliente",
+    "verDemo": "Ver Demo",
+    "proximo": "Próximamente",
+    "codigo": "Código",
+    "privado": "Privado",
+    "items": [
+      {
+        "title": "Azure Traffic Monitor",
+        "description": "Sistema de monitoreo IoT en tiempo real para una empresa de logística. Arquitectura serverless que escala según la cantidad de sensores, con visualización inmediata para toma de decisiones."
+      },
+      {
+        "title": "Engli-Cards App",
+        "description": "Plataforma educativa desarrollada para una startup de idiomas. Sistema de flashcards con sincronización en tiempo real y búsqueda ultrarrápida, reduciendo latencia en un 70%."
+      },
+      {
+        "title": "Applai",
+        "description": "Asistente AI para búsqueda de empleo. Reescribe tu CV para cualquier oferta en 30 segundos, optimiza para ATS y te ayuda a conseguir más entrevistas."
+      },
+      {
+        "title": "Activity Tracker API",
+        "description": "Motor de análisis de eventos para una plataforma de fitness. Procesa millones de registros con agregaciones eficientes, reduciendo tiempos de consulta en un 60%."
+      },
+      {
+        "title": "CeroIA",
+        "description": "Sistema de certificación fotográfica con criptografía. Genera firmas hash SHA-256 inmutables para garantizar autenticidad de imágenes contra fraude, deepfakes y uso legal."
+      },
+      {
+        "title": "Observabilidad & Monitoreo",
+        "description": "Stack de monitoreo proactivo para arquitecturas de microservicios. Alertas inteligentes y dashboards en tiempo real para garantizar disponibilidad del 99.9%."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "¿Tienes un proyecto en mente? ¡Hablemos!",
+    "infoTitle": "Información de contacto",
+    "email": "Email",
+    "telefono": "Teléfono",
+    "ubicacion": "Ubicación",
+    "followMe": "Sígueme en redes",
+    "talkToMe": "Háblame",
+    "formDescription": "¿Tienes alguna pregunta o propuesta? Envíame un mensaje y te responderé lo antes posible.",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "tu@email.com",
+    "messagePlaceholder": "Tu mensaje...",
+    "sending": "Enviando...",
+    "sendMessage": "Enviar mensaje",
+    "messageSent": "¡Mensaje enviado!",
+    "messageSentDesc": "Gracias por contactarme. Te responderé pronto."
+  },
+  "footer": {
+    "description": "Desarrollador Full Stack con pasión por crear soluciones tecnológicas que realmente marcan la diferencia para mis clientes.",
+    "quickLinks": "Enlaces Rápidos",
+    "socialNetworks": "Redes Sociales",
+    "rights": "Todos los derechos reservados."
+  }
+}

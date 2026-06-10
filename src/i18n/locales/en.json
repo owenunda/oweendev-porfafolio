@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "inicio": "Home",
+    "sobre-mi": "About",
+    "proyectos": "Projects",
+    "habilidades": "Skills",
+    "experiencia": "Experience",
+    "contacto": "Contact"
+  },
+  "hero": {
+    "tag": "Software Developer",
+    "scroll": "Scroll",
+    "explorarProyectos": "Explore Projects",
+    "description": "I build customized technology solutions based on each client's needs. From robust APIs to intuitive interfaces, always focused on delivering results that drive their business forward.",
+    "location": "Medellín, Colombia",
+    "techStack": "Node.js · TypeScript · React"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Background",
+    "heading": "Solution-Oriented Full Stack Developer",
+    "p1": "I am a developer passionate about creating technology solutions that truly solve problems. I don't just focus on writing clean code, but on understanding the business context to deliver exactly what each client needs.",
+    "p2": "My approach is full stack: from designing scalable backend architectures with Node.js and TypeScript, to building intuitive user interfaces with React. I tackle each project seeking the best solution, not the most complex one.",
+    "p3": "I firmly believe that technology is a means to solve real problems. That's why I strive to listen, understand, and translate client needs into practical and efficient solutions.",
+    "backendFocus": "Solution Focus",
+    "specialties": {
+      "apiDev": "API Development",
+      "apiDetail": "RESTful & Socket.io",
+      "databases": "Databases",
+      "dbDetail": "SQL & NoSQL",
+      "versionControl": "React & React Native",
+      "vcDetail": "Frontend development",
+      "cleanArch": "Scalable Architecture",
+      "cleanArchDetail": "Scalable Code"
+    }
+  },
+  "skills": {
+    "title": "Tech Stack",
+    "subtitle": "Specialization",
+    "description": "I use modern, proven tools to build solutions tailored to each project's specific needs.",
+    "categories": {
+      "backend": "Backend",
+      "backendEmphasis": "Node.js & TypeScript",
+      "databases": "Databases",
+      "databasesEmphasis": "PostgreSQL & MongoDB",
+      "infrastructure": "Infrastructure",
+      "infrastructureEmphasis": "Docker & Cloud",
+      "ecosystem": "Frontend",
+      "ecosystemEmphasis": "React & Next.js"
+    }
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "subtitle": "History",
+    "description": "My career focused on solving complex technical problems and delivering high-quality software solutions.",
+    "jobs": [
+      {
+        "title": "Full Stack Developer",
+        "company": "Aurobits Solutions – Medellín, Colombia",
+        "period": "May 2025 - Present",
+        "responsibilities": [
+          "Full stack development of invoicing systems, adapting to specific client requirements",
+          "Creating RESTful APIs to manage products, customers, sales, payments, and reports",
+          "Implementing intuitive and functional user interfaces",
+          "Integration with PostgreSQL databases, optimizing queries and performance",
+          "Close collaboration with the team to understand and solve business needs"
+        ]
+      },
+      {
+        "title": "Freelance Full Stack Developer",
+        "company": "Independent Projects",
+        "period": "2024 - 2025",
+        "responsibilities": [
+          "Complete solution development for startups and small businesses",
+          "Creating an inventory management platform for a cheese producer, optimizing production tracking according to their processes",
+          "Implementing custom systems that adapt to client workflows",
+          "Applying clean architectures to ensure maintainability and scalability"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Solutions developed according to the specific needs of each client",
+    "verDemo": "View Demo",
+    "proximo": "Coming Soon",
+    "codigo": "Code",
+    "privado": "Private",
+    "items": [
+      {
+        "title": "Azure Traffic Monitor",
+        "description": "Real-time IoT monitoring system for a logistics company. Serverless architecture that scales based on sensor count, with immediate visualization for decision-making."
+      },
+      {
+        "title": "Engli-Cards App",
+        "description": "Educational platform developed for a language learning startup. Flashcard system with real-time synchronization and ultra-fast search, reducing latency by 70%."
+      },
+      {
+        "title": "Applai",
+        "description": "AI-powered job search assistant. Rewrites your resume for any job posting in 30 seconds, ATS-optimized, helps you get more interviews."
+      },
+      {
+        "title": "Activity Tracker API",
+        "description": "Event analysis engine for a fitness platform. Processes millions of records with efficient aggregations, reducing query times by 60%."
+      },
+      {
+        "title": "CeroIA",
+        "description": "AI-powered photographic certification system. Generates immutable SHA-256 hash signatures to guarantee image authenticity against fraud, deepfakes, and legal use."
+      },
+      {
+        "title": "Observability & Monitoring",
+        "description": "Proactive monitoring stack for microservices architectures. Intelligent alerts and real-time dashboards to ensure 99.9% availability."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Have a project in mind? Let's talk!",
+    "infoTitle": "Contact Information",
+    "email": "Email",
+    "telefono": "Phone",
+    "ubicacion": "Location",
+    "followMe": "Follow me on social media",
+    "talkToMe": "Talk to Me",
+    "formDescription": "Do you have any questions or proposals? Send me a message and I will respond as soon as possible.",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "your@email.com",
+    "messagePlaceholder": "Your message...",
+    "sending": "Sending...",
+    "sendMessage": "Send Message",
+    "messageSent": "Message sent!",
+    "messageSentDesc": "Thank you for reaching out. I will reply soon."
+  },
+  "footer": {
+    "description": "Full Stack Developer passionate about creating technology solutions that truly make a difference for my clients.",
+    "quickLinks": "Quick Links",
+    "socialNetworks": "Social Networks",
+    "rights": "All rights reserved."
+  }
+}

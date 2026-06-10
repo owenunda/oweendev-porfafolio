@@ -1,10 +1,12 @@
+import { useTranslation } from 'react-i18next';
+
 const footerLinks = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#habilidades', label: 'Habilidades' },
-  { href: '#experiencia', label: 'Experiencia' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#inicio', labelKey: 'nav.inicio' },
+  { href: '#sobre-mi', labelKey: 'nav.sobre-mi' },
+  { href: '#proyectos', labelKey: 'nav.proyectos' },
+  { href: '#habilidades', labelKey: 'nav.habilidades' },
+  { href: '#experiencia', labelKey: 'nav.experiencia' },
+  { href: '#contacto', labelKey: 'nav.contacto' },
 ];
 
 const socialLinks = [
@@ -14,6 +16,7 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -29,15 +32,14 @@ export function Footer() {
               OU
             </a>
             <p className="text-primary-foreground/80 leading-relaxed">
-              Desarrollador Backend Junior con pasión por aprender y construir 
-              APIs, bases de datos y arquitecturas escalables.
+              {t('footer.description')}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
             <h4 className="font-serif text-lg font-medium mb-4">
-              Enlaces Rápidos
+              {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-2">
               {footerLinks.map((link) => (
@@ -46,7 +48,7 @@ export function Footer() {
                     href={link.href}
                     className="text-primary-foreground/70 hover:text-primary-foreground transition-colors duration-300"
                   >
-                    {link.label}
+                    {t(link.labelKey)}
                   </a>
                 </li>
               ))}
@@ -56,7 +58,7 @@ export function Footer() {
           {/* Social Links */}
           <div>
             <h4 className="font-serif text-lg font-medium mb-4">
-              Redes Sociales
+              {t('footer.socialNetworks')}
             </h4>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
@@ -79,7 +81,7 @@ export function Footer() {
       {/* Copyright */}
       <div className="border-t border-primary-foreground/10">
         <div className="section-container py-6 flex items-center justify-center text-sm text-primary-foreground/60">
-          <p>© {currentYear} Oween Unda. Todos los derechos reservados.</p>
+          <p>© {currentYear} Oween Unda. {t('footer.rights')}</p>
         </div>
       </div>
     </footer>

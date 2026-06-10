@@ -1,16 +1,15 @@
+import { useTranslation } from 'react-i18next';
 import { useInView } from '@/hooks/useInView';
 import projectTrafficMonitor from '@/assets/ControlTraffic.png';
 import engliCards from '@/assets/engliCards.png'
 import projectFintech from '@/assets/project-fintech.jpg';
-import projectCache from '@/assets/project-cache.jpg';
+import applaiImage from '@/assets/promo_applai.png';
 import activityTrackerApiImage from '@/assets/103shots_so.png';
-import projectCicd from '@/assets/project-cicd.jpg';
+import ceroiaImage from '@/assets/ceroia.png';
 import projectMonitoring from '@/assets/project-monitoring.jpg';
 
 const projects = [
   {
-    title: 'Azure Traffic Monitor',
-    description: 'Monitoreo de tráfico IoT en tiempo real. Arquitectura Serverless escalable a miles de sensores. Eficiencia de costos con modelo basado en eventos (Event Grid + Functions) y baja latencia para visualización inmediata con SignalR.',
     image: projectTrafficMonitor,
     stack: ['Azure IoT', 'Stream Analytics', 'Azure Functions', 'Event Grid', 'SignalR', 'Node.js'],
     urls: {
@@ -19,8 +18,6 @@ const projects = [
     }
   },
   {
-    title: 'Engli-Cards App',
-    description: 'Plataforma educativa con flashcards interactivas. Reduje la latencia de búsqueda en un 70% mediante indexación avanzada y caching distribuido. Maneja sincronización en tiempo real para el seguimiento de progreso.',
     image: engliCards,
     stack: ['React Native', 'Expo', 'Node.js', 'Express', 'JWT', 'PostgreSQL', 'Redis'],
     urls: {
@@ -29,14 +26,14 @@ const projects = [
     }
   },
   {
-    title: 'Caché Distribuido & Alta Disponibilidad',
-    description: 'Diseño e implementación de un cluster de Redis bajo demanda. Reduje los costos operativos de base de datos en un 40% y mejoré el tiempo de respuesta global del sistema significativamente.',
-    image: projectCache,
-    stack: ['Redis Cluster', 'Node.js', 'AWS', 'Kubernetes'],
+    image: applaiImage,
+    stack: ['Next.js 14', 'TypeScript', 'Tailwind', 'Supabase', 'Stripe', 'Clerk', 'MiniMax'],
+    urls: {
+      demo: 'https://applai.oween.software',
+      codigo: ''
+    }
   },
   {
-    title: 'Activity Tracker API',
-    description: 'Motor de análisis de eventos en tiempo real. Optimicé consultas complejas sobre millones de registros reduciendo el tiempo de respuesta en un 60% mediante agregaciones en MongoDB.',
     image: activityTrackerApiImage,
     stack: ['Node.js', 'Express', 'TypeScript', 'MongoDB'],
     urls: {
@@ -45,21 +42,27 @@ const projects = [
     }
   },
   {
-    title: 'Pipeline CI/CD & Infraestructura',
-    description: 'Automatización completa del ciclo de vida del software. Implementé Infrastructure as Code (IaC) con Terraform y pipelines que redujeron el tiempo de despliegue en un 80%.',
-    image: projectCicd,
-    stack: ['Jenkins', 'Docker', 'AWS', 'Terraform'],
+    image: ceroiaImage,
+    stack: ['React Native', 'Express', 'PostgreSQL', 'Prisma', 'Cloudflare'],
+    urls: {
+      demo: 'https://ceroia.com',
+      codigo: ''
+    }
   },
   {
-    title: 'Observabilidad & Monitoreo',
-    description: 'Stack de monitoreo proactivo para arquitecturas de microservicios. Implementé alertas inteligentes y dashboards en tiempo real para asegurar un uptime del 99.9%.',
     image: projectMonitoring,
     stack: ['ELK Stack', 'Grafana', 'Prometheus', 'Docker'],
   },
 ];
 
 export function Projects() {
+  const { t } = useTranslation();
   const { ref, isInView } = useInView({ threshold: 0.05 });
+
+  const projectItems = t('projects.items', { returnObjects: true }) as Array<{
+    title: string;
+    description: string;
+  }>;
 
   return (
     <section id="proyectos" className="section-padding bg-muted/30">
@@ -67,10 +70,10 @@ export function Projects() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-4">
-            Proyectos Destacados
+            {t('projects.title')}
           </h2>
           <p className="text-muted-foreground text-lg">
-            Sistemas backend de alto impacto y arquitecturas escalables
+            {t('projects.description')}
           </p>
         </div>
 
@@ -94,7 +97,7 @@ export function Projects() {
               <div className="aspect-video overflow-hidden">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={projectItems[index]?.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                 />
@@ -103,10 +106,10 @@ export function Projects() {
               {/* Project Content */}
               <div className="p-6">
                 <h3 className="font-serif text-xl font-medium text-foreground mb-3">
-                  {project.title}
+                  {projectItems[index]?.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-4 min-h-[80px]">
-                  {project.description}
+                  {projectItems[index]?.description}
                 </p>
 
                 {/* Tech Stack */}
@@ -131,7 +134,7 @@ export function Projects() {
                       className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-terracotta-dark transition-colors duration-300"
                     >
                       <i className="ri-external-link-line" />
-                      Ver Demo
+                      {t('projects.verDemo')}
                     </a>
                   ) : (
                     <button
@@ -139,7 +142,7 @@ export function Projects() {
                       className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-muted text-muted-foreground border border-border rounded-xl text-sm font-medium cursor-not-allowed"
                     >
                       <i className="ri-external-link-line" />
-                      Próximamente
+                      {t('projects.proximo')}
                     </button>
                   )}
 
@@ -151,7 +154,7 @@ export function Projects() {
                       className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border rounded-xl text-sm font-medium hover:border-primary hover:text-primary transition-colors duration-300"
                     >
                       <i className="ri-github-line" />
-                      Código
+                      {t('projects.codigo')}
                     </a>
                   ) : (
                     <button
@@ -159,7 +162,7 @@ export function Projects() {
                       className="flex items-center justify-center gap-2 px-4 py-2.5 border border-border/50 text-muted-foreground/50 rounded-xl text-sm font-medium cursor-not-allowed"
                     >
                       <i className="ri-github-line" />
-                      Privado
+                      {t('projects.privado')}
                     </button>
                   )}
                 </div>

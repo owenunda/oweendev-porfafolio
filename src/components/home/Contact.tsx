@@ -1,22 +1,23 @@
+import { useTranslation } from 'react-i18next';
 import { useInView } from '@/hooks/useInView';
 import { useForm, ValidationError } from '@formspree/react';
 
 const contactInfo = [
   {
     icon: 'ri-mail-line',
-    label: 'Email',
+    labelKey: 'contact.email',
     value: 'oweenunda.dev@gmail.com',
     href: 'mailto:oweenunda.dev@gmail.com',
   },
   {
     icon: 'ri-phone-line',
-    label: 'Teléfono',
+    labelKey: 'contact.telefono',
     value: '+57 3217775033',
     href: 'tel:+573217775033',
   },
   {
     icon: 'ri-map-pin-line',
-    label: 'Ubicación',
+    labelKey: 'contact.ubicacion',
     value: 'Medellín, Colombia',
     href: '#',
   },
@@ -41,6 +42,7 @@ const socialLinks = [
 ];
 
 export function Contact() {
+  const { t } = useTranslation();
   const { ref, isInView } = useInView({ threshold: 0.1 });
   const [state, handleSubmit] = useForm("xpqzynbn");
 
@@ -50,10 +52,10 @@ export function Contact() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-4">
-            Contacto
+            {t('contact.title')}
           </h2>
           <p className="text-muted-foreground text-lg">
-            ¿Tienes un proyecto en mente? ¡Hablemos!
+            {t('contact.subtitle')}
           </p>
         </div>
 
@@ -66,13 +68,13 @@ export function Contact() {
           {/* Contact Info */}
           <div>
             <h3 className="font-serif text-2xl text-foreground mb-8">
-              Información de contacto
+              {t('contact.infoTitle')}
             </h3>
 
             <div className="space-y-6 mb-10">
               {contactInfo.map((item) => (
                 <a
-                  key={item.label}
+                  key={item.labelKey}
                   href={item.href}
                   className="flex items-center gap-4 text-foreground hover:text-primary transition-colors duration-300 group"
                 >
@@ -81,7 +83,7 @@ export function Contact() {
                   </span>
                   <div>
                     <span className="block text-sm text-muted-foreground">
-                      {item.label}
+                      {t(item.labelKey)}
                     </span>
                     <span className="font-medium">{item.value}</span>
                   </div>
@@ -92,7 +94,7 @@ export function Contact() {
             {/* Social Links */}
             <div>
               <h4 className="text-sm font-medium text-muted-foreground mb-4">
-                Sígueme en redes
+                {t('contact.followMe')}
               </h4>
               <div className="flex gap-4">
                 {socialLinks.map((social) => (
@@ -114,23 +116,22 @@ export function Contact() {
           {/* Contact Form */}
           <div className="bg-card rounded-3xl p-8 shadow-card">
             <h3 className="font-serif text-2xl text-foreground mb-4">
-              Háblame
+              {t('contact.talkToMe')}
             </h3>
             {state.succeeded ? (
               <div className="text-center py-8">
                 <i className="ri-checkbox-circle-line text-5xl text-primary mb-4 block" />
                 <p className="text-foreground text-lg font-medium mb-2">
-                  ¡Mensaje enviado!
+                  {t('contact.messageSent')}
                 </p>
                 <p className="text-muted-foreground">
-                  Gracias por contactarme. Te responderé pronto.
+                  {t('contact.messageSentDesc')}
                 </p>
               </div>
             ) : (
               <>
                 <p className="text-muted-foreground mb-6">
-                  ¿Tienes alguna pregunta o propuesta? Envíame un mensaje y te
-                  responderé lo antes posible.
+                  {t('contact.formDescription')}
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -139,12 +140,12 @@ export function Contact() {
                       id="name"
                       type="text"
                       name="name"
-                      placeholder="Tu nombre"
+                      placeholder={t('contact.namePlaceholder')}
                       required
                       className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
                     />
-                    <ValidationError 
-                      prefix="Name" 
+                    <ValidationError
+                      prefix="Name"
                       field="name"
                       errors={state.errors}
                       className="text-red-500 text-sm mt-1"
@@ -155,12 +156,12 @@ export function Contact() {
                       id="email"
                       type="email"
                       name="email"
-                      placeholder="tu@email.com"
+                      placeholder={t('contact.emailPlaceholder')}
                       required
                       className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
                     />
-                    <ValidationError 
-                      prefix="Email" 
+                    <ValidationError
+                      prefix="Email"
                       field="email"
                       errors={state.errors}
                       className="text-red-500 text-sm mt-1"
@@ -170,13 +171,13 @@ export function Contact() {
                     <textarea
                       id="message"
                       name="message"
-                      placeholder="Tu mensaje..."
+                      placeholder={t('contact.messagePlaceholder')}
                       required
                       rows={4}
                       className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300 resize-none"
                     />
-                    <ValidationError 
-                      prefix="Message" 
+                    <ValidationError
+                      prefix="Message"
                       field="message"
                       errors={state.errors}
                       className="text-red-500 text-sm mt-1"
@@ -187,7 +188,7 @@ export function Contact() {
                     disabled={state.submitting}
                     className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-2xl font-medium hover:bg-terracotta-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {state.submitting ? 'Enviando...' : 'Enviar mensaje'}
+                    {state.submitting ? t('contact.sending') : t('contact.sendMessage')}
                     <i className="ri-send-plane-line ml-2" />
                   </button>
                 </form>

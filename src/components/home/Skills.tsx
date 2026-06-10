@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useInView } from '@/hooks/useInView';
 
 interface Skill {
@@ -5,17 +6,17 @@ interface Skill {
 }
 
 interface SkillCategory {
-  title: string;
+  titleKey: string;
   icon: string;
-  emphasis: string;
+  emphasisKey: string;
   skills: Skill[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
-    title: 'Backend',
+    titleKey: 'skills.categories.backend',
     icon: 'ri-server-line',
-    emphasis: 'Core Stack',
+    emphasisKey: 'skills.categories.backendEmphasis',
     skills: [
       { name: 'Node.js' },
       { name: 'NestJS' },
@@ -25,9 +26,9 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'Bases de Datos & Caché',
+    titleKey: 'skills.categories.databases',
     icon: 'ri-database-2-line',
-    emphasis: 'Data Layer',
+    emphasisKey: 'skills.categories.databasesEmphasis',
     skills: [
       { name: 'PostgreSQL' },
       { name: 'MongoDB' },
@@ -37,9 +38,9 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'Infraestructura & Herramientas',
+    titleKey: 'skills.categories.infrastructure',
     icon: 'ri-cloud-line',
-    emphasis: 'Entorno & Deployment',
+    emphasisKey: 'skills.categories.infrastructureEmphasis',
     skills: [
       { name: 'Git / GitHub' },
       { name: 'Docker' },
@@ -49,11 +50,11 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'Ecosistema & Auth',
-    icon: 'ri-tools-line',
-    emphasis: 'Integraciones',
+    titleKey: 'skills.categories.ecosystem',
+    icon: 'ri-reactjs-line',
+    emphasisKey: 'skills.categories.ecosystemEmphasis',
     skills: [
-      { name: 'Postman / Insomnia' },
+      { name: 'Flutter / React Native' },
       { name: 'JWT / OAuth2' },
       { name: 'Prisma' },
       { name: 'Swagger' },
@@ -64,6 +65,7 @@ const skillCategories: SkillCategory[] = [
 ];
 
 export function Skills() {
+  const { t } = useTranslation();
   const { ref, isInView } = useInView({ threshold: 0.1 });
 
   return (
@@ -73,14 +75,13 @@ export function Skills() {
         <div className="max-w-3xl mb-16">
           <div className="flex items-center gap-4 mb-4">
             <div className="h-px w-8 bg-primary/40" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">Especialización</span>
+            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">{t('skills.subtitle')}</span>
           </div>
           <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
-            Stack Tecnológico & <span className="italic text-primary/90">Ecosistema</span>
+            {t('skills.title')}
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Mi enfoque se centra en construir sistemas robustos y mantenibles utilizando 
-            herramientas de vanguardia para garantizar la escalabilidad y el rendimiento.
+            {t('skills.description')}
           </p>
         </div>
 
@@ -91,7 +92,7 @@ export function Skills() {
         >
           {skillCategories.map((category, index) => (
             <div
-              key={category.title}
+              key={category.titleKey}
               className={`group bg-card rounded-[2.5rem] p-8 border border-border/50 shadow-sm hover:shadow-2xl hover:shadow-primary/5 transition-all duration-700 hover:-translate-y-2 ${
                 isInView
                   ? 'opacity-100 translate-y-0'
@@ -109,7 +110,7 @@ export function Skills() {
               {/* Category Header */}
               <div className="mb-6">
                 <h3 className="font-serif text-2xl font-medium text-foreground mb-2">
-                  {category.title}
+                  {t(category.titleKey)}
                 </h3>
                 <div className="h-0.5 w-8 bg-primary/30 group-hover:w-16 transition-all duration-500" />
               </div>
@@ -128,11 +129,11 @@ export function Skills() {
                   </div>
                 ))}
               </div>
-              
+
               {/* Subtle Tag */}
               <div className="mt-8 pt-6 border-t border-border/40">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
-                  {category.emphasis}
+                  {t(category.emphasisKey)}
                 </span>
               </div>
             </div>

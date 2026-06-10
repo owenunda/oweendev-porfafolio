@@ -1,16 +1,18 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import logoOween from '@/assets/logoOween.png';
 
 const navLinks = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#habilidades', label: 'Habilidades' },
-  { href: '#experiencia', label: 'Experiencia' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#inicio', label: 'nav.inicio' },
+  { href: '#sobre-mi', label: 'nav.sobre-mi' },
+  { href: '#proyectos', label: 'nav.proyectos' },
+  { href: '#habilidades', label: 'nav.habilidades' },
+  { href: '#experiencia', label: 'nav.experiencia' },
+  { href: '#contacto', label: 'nav.contacto' },
 ];
 
 export function Navbar() {
+  const { t, i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -22,6 +24,11 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const toggleLanguage = () => {
+    const newLang = i18n.language === 'es' ? 'en' : 'es';
+    i18n.changeLanguage(newLang);
+  };
 
   return (
     <header
@@ -51,11 +58,20 @@ export function Navbar() {
                 href={link.href}
                 className="text-sm font-medium text-foreground/80 hover:text-primary link-underline py-2 transition-colors duration-300"
               >
-                {link.label}
+                {t(link.label)}
               </a>
             </li>
           ))}
         </ul>
+
+        {/* Language Toggle */}
+        <button
+          onClick={toggleLanguage}
+          className="px-3 py-1.5 rounded-lg border border-border text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors duration-300"
+          aria-label="Toggle language"
+        >
+          {i18n.language === 'es' ? 'EN' : 'ES'}
+        </button>
 
         {/* Mobile Menu Button */}
         <button
@@ -78,7 +94,7 @@ export function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block px-6 py-3 text-foreground/80 hover:text-primary hover:bg-muted/50 transition-colors duration-300"
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               </li>
             ))}
