@@ -5,10 +5,10 @@ import { ProjectModal } from './ProjectModal';
 import projectTrafficMonitor from '@/assets/traffic.png';
 import engliCards from '@/assets/engliCards.png'
 import projectFintech from '@/assets/project-fintech.jpg';
-import applaiImage from '@/assets/promo_applai.png';
 import activityTrackerApiImage from '@/assets/103shots_so.png';
 import ceroiaImage from '@/assets/ceroia.png';
 import projectMonitoring from '@/assets/project-monitoring.jpg';
+import trazoImage from '@/assets/trazo.jpg';
 
 const projects = [
   {
@@ -28,10 +28,10 @@ const projects = [
     }
   },
   {
-    image: applaiImage,
-    stack: ['Next.js 14', 'TypeScript', 'Tailwind', 'Supabase', 'Stripe', 'Clerk', 'MiniMax'],
+    image: trazoImage,
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Cloudflare R2'],
     urls: {
-      demo: 'https://applai.oween.software',
+      demo: 'https://trazo.oween.software',
       codigo: ''
     }
   },

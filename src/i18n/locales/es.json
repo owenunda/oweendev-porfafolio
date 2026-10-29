@@ -102,11 +102,11 @@
         "impact": "Tiempo de carga reducido a <3 segundos. Respuesta de ejercicios en <2 segundos. Soporta 300+ usuarios concurrentes. Sistema de progreso con porcentaje de aciertos y historial de práctica."
       },
       {
-        "title": "Applai",
-        "description": "Asistente AI para búsqueda de empleo. Reescribe tu CV para cualquier oferta en 30 segundos, optimiza para ATS y te ayuda a conseguir más entrevistas.",
-        "problem": "Los buscadores de empleo pasan 30-90 minutos adaptando CVs manualmente. El 75% de CVs son rechazados por ATS antes de llegar a humanos. Se necesita una forma rápida de personalizar CVs sin perder tiempo.",
-        "solution": "Arquitectura con Next.js 14 (App Router), integración con MiniMax API para generación de CVs con IA. Flujo: usuario pega job description → sube CV → IA analiza requisitos → genera CV optimizado en 30s. Stripe para suscripciones, Clerk para auth, Supabase para persistencia.",
-        "impact": "Procesamiento de job descriptions con embedding semántico para match con experiencia del usuario. Optimización automática de keywords para pasar filtros ATS. Exportación a PDF y DOCX."
+        "title": "Trazo",
+        "description": "SaaS para contratistas de mensajería en Colombia. Manifiestos, asignación de guías, entregas, recaudos y liquidación de mensajeros en una sola plataforma, desde el celular.",
+        "problem": "CDS Arauca, un contratista de mensajería en Arauca, llevaba toda su operación en Excel: manifiestos, guías asignadas, recaudos del día y lo que se le paga a cada mensajero, todo cuadrado a mano.",
+        "solution": "Empezó como un sistema a la medida para ellos y lo convertí en producto. Frontend en React + TypeScript con lectura de códigos de barras por cámara, backend en Node.js/Express con PostgreSQL, fotos de entrega en Cloudflare R2, reportes en PDF y Excel, y roles con permisos. Funciona en el navegador del celular, sin instalar nada.",
+        "impact": "3 meses en producción con 8.169 entregas registradas: 2.746 en agosto, 2.948 en septiembre y 2.475 en octubre (al día 28). Hoy se ofrece como Trazo a otros contratistas de mensajería."
       },
       {
         "title": "Activity Tracker API",

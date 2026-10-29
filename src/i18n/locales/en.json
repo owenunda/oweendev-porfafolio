@@ -102,11 +102,11 @@
         "impact": "Load time reduced to <3 seconds. Exercise response in <2 seconds. Supports 300+ concurrent users. Progress system with success percentage and practice history."
       },
       {
-        "title": "Applai",
-        "description": "AI-powered job search assistant. Rewrites your resume for any job posting in 30 seconds, ATS-optimized, helps you get more interviews.",
-        "problem": "Job seekers spend 30-90 minutes manually adapting CVs. 75% of CVs are rejected by ATS before reaching humans. Need a fast way to customize CVs without wasting time.",
-        "solution": "Architecture with Next.js 14 (App Router), MiniMax API integration for AI-powered CV generation. Flow: user pastes job description → uploads CV → AI analyzes requirements → generates optimized CV in 30s. Stripe for subscriptions, Clerk for auth, Supabase for persistence.",
-        "impact": "Job description processing with semantic embedding to match user experience. Automatic keyword optimization to pass ATS filters. PDF and DOCX export."
+        "title": "Trazo",
+        "description": "SaaS for courier contractors in Colombia. Manifests, shipment assignment, deliveries, cash collection and courier payouts in one platform, from the phone.",
+        "problem": "CDS Arauca, a courier contractor in Arauca, ran its whole operation in Excel: manifests, assigned shipments, daily cash collection and what each courier gets paid, all reconciled by hand.",
+        "solution": "It started as a custom system for them and I turned it into a product. React + TypeScript frontend with camera barcode scanning, Node.js/Express backend with PostgreSQL, delivery photos on Cloudflare R2, PDF and Excel reports, and role-based permissions. It runs in the phone's browser, no install needed.",
+        "impact": "3 months in production with 8,169 deliveries recorded: 2,746 in August, 2,948 in September and 2,475 in October (through the 28th). It is now offered as Trazo to other courier contractors."
       },
       {
         "title": "Activity Tracker API",
