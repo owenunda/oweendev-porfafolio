@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Noto Sans JP", "sans-serif"],
+        sans: ["Noto Sans JP", "system-ui", "sans-serif"],
         serif: ["Noto Serif JP", "serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,28 +52,12 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        ceroiaBlue: {
-          DEFAULT: "hsl(var(--ceroia-blue))",
-          dark: "hsl(var(--ceroia-blue-dark))",
-        },
-        ceroiaNavy: "hsl(var(--ceroia-navy))",
-        ceroiaSilver: "hsl(var(--ceroia-silver))",
-        ceroiaGray: "hsl(var(--ceroia-gray))",
-        ceroiaSkin: "hsl(var(--ceroia-skin))",
-        ceroiaLight: "hsl(var(--ceroia-light))",
+        seal: "hsl(var(--accent))",
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        "2xl": "1rem",
-        "3xl": "1.5rem",
-      },
-      boxShadow: {
-        subtle: "var(--shadow-subtle)",
-        card: "var(--shadow-card)",
-        "card-hover": "var(--shadow-card-hover)",
-        navbar: "var(--shadow-navbar)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 6px)",
       },
       keyframes: {
         "accordion-down": {

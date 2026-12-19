@@ -8,62 +8,78 @@
     "contacto": "Contact"
   },
   "hero": {
-    "tag": "Software Developer",
-    "scroll": "Scroll",
-    "explorarProyectos": "Explore Projects",
-    "description": "I build customized technology solutions based on each client's needs. From robust APIs to intuitive interfaces, always focused on delivering results that drive their business forward.",
+    "role": "Software developer",
     "location": "Medellín, Colombia",
-    "techStack": "Node.js · TypeScript · React"
+    "description": "I build backends in Node.js and TypeScript, and the apps that use them. At Aurobits I built the backend of a billing system and supported SAPUI5 apps, and I run Trazo, a platform for courier contractors.",
+    "explorarProyectos": "See projects",
+    "cv": "Download CV",
+    "artCredit": "The Great Wave off Kanagawa, Katsushika Hokusai · c. 1831 · public domain"
   },
   "about": {
-    "title": "About Me",
-    "subtitle": "Background",
-    "heading": "Solution-Oriented Full Stack Developer",
-    "p1": "I am a developer passionate about creating technology solutions that truly solve problems. I don't just focus on writing clean code, but on understanding the business context to deliver exactly what each client needs.",
-    "p2": "My approach is full stack: from designing scalable backend architectures with Node.js and TypeScript, to building intuitive user interfaces with React. I tackle each project seeking the best solution, not the most complex one.",
-    "p3": "I firmly believe that technology is a means to solve real problems. That's why I strive to listen, understand, and translate client needs into practical and efficient solutions.",
-    "backendFocus": "Solution Focus",
+    "title": "About me",
+    "heading": "Full stack, starting from the backend",
+    "p1": "I work end to end: I design the API and the database, then build the interface that uses them. Before writing code I take the time to understand how the business runs, because that decides what needs to be built.",
+    "p2": "My base is Node.js and TypeScript with PostgreSQL, and React and React Native on the front. I pick the simplest solution that solves the problem, not the flashiest one.",
+    "p3": "Trazo is the best example: it started as a custom system for a courier contractor in Arauca and is now a product they use to reconcile deliveries, collections and courier payouts.",
     "specialties": {
-      "apiDev": "API Development",
-      "apiDetail": "RESTful & Socket.io",
+      "apiDev": "API development",
+      "apiDetail": "REST and Socket.io",
       "databases": "Databases",
-      "dbDetail": "SQL & NoSQL",
-      "versionControl": "React & React Native",
-      "vcDetail": "Frontend development",
-      "cleanArch": "Scalable Architecture",
-      "cleanArchDetail": "Scalable Code"
-    }
+      "dbDetail": "SQL and NoSQL",
+      "versionControl": "React and React Native",
+      "vcDetail": "Web and mobile frontend",
+      "cleanArch": "Architecture",
+      "cleanArchDetail": "Code you can maintain"
+    },
+    "imageAlt": "Illustration of Oween coding at night in front of two monitors"
   },
   "skills": {
-    "title": "Tech Stack",
-    "subtitle": "Specialization",
-    "description": "I use modern, proven tools to build solutions tailored to each project's specific needs.",
+    "title": "Stack",
     "categories": {
       "backend": "Backend",
-      "backendEmphasis": "Node.js & TypeScript",
+      "backendEmphasis": "Node.js and TypeScript",
       "databases": "Databases",
-      "databasesEmphasis": "PostgreSQL & MongoDB",
+      "databasesEmphasis": "PostgreSQL and MongoDB",
       "infrastructure": "Infrastructure",
-      "infrastructureEmphasis": "Docker & Cloud",
-      "ecosystem": "Frontend",
-      "ecosystemEmphasis": "React & Next.js"
+      "infrastructureEmphasis": "Docker and cloud",
+      "ecosystem": "Frontend and more",
+      "ecosystemEmphasis": "React and React Native"
     }
   },
   "experience": {
-    "title": "Professional Experience",
-    "subtitle": "History",
-    "description": "My career focused on solving complex technical problems and delivering high-quality software solutions.",
+    "title": "Experience",
     "jobs": [
       {
-        "title": "Full Stack Developer",
-        "company": "Aurobits Solutions – Medellín, Colombia",
-        "period": "May 2025 - Present",
+        "title": "SAPUI5 / Fiori Developer · Application support",
+        "company": "Aurobits Solutions · Medellín, Colombia · Hybrid",
+        "period": "Aug 2026 – Oct 2026",
+        "summary": "Evolutive and corrective support for a hybrid SAPUI5 / Fiori mobile app (Cordova, Android and iOS) for Plant Maintenance (SAP PM).",
+        "responsibilities": [],
+        "stack": [
+          "SAPUI5",
+          "Fiori",
+          "JavaScript",
+          "Cordova"
+        ]
+      },
+      {
+        "title": "Backend Developer",
+        "company": "Aurobits Solutions · Medellín, Colombia · Hybrid",
+        "period": "May 2025 – Aug 2026",
+        "summary": "Backend development of a configurable, flexible and modular billing system.",
         "responsibilities": [
-          "Full stack development of invoicing systems, adapting to specific client requirements",
-          "Creating RESTful APIs to manage products, customers, sales, payments, and reports",
-          "Implementing intuitive and functional user interfaces",
-          "Integration with PostgreSQL databases, optimizing queries and performance",
-          "Close collaboration with the team to understand and solve business needs"
+          "Built the backend with Node.js, Express.js and PostgreSQL following a modular architecture",
+          "Designed and implemented a RESTful API to manage products, customers, sales, payments and reports",
+          "Implemented user authentication, tax and discount configuration, and support for different invoice types",
+          "Optimized PostgreSQL queries for sales operations and reports",
+          "Worked as a team with a Git/GitHub flow: branches, pull requests and code review"
+        ],
+        "stack": [
+          "Node.js",
+          "Express.js",
+          "PostgreSQL",
+          "JavaScript",
+          "Git"
         ]
       },
       {
@@ -81,25 +97,24 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Solutions developed according to the specific needs of each client",
-    "verDemo": "View Demo",
-    "proximo": "Coming Soon",
+    "verDemo": "Live demo",
+    "proximo": "Coming soon",
     "codigo": "Code",
     "privado": "Private",
     "items": [
       {
         "title": "Azure Traffic Monitor",
         "description": "High-performance serverless backend system for real-time reactive traffic alert processing. Event-driven architecture that detects vehicular congestion anomalies and distributes them instantly via WebSockets.",
-        "problem": "Traditional monitoring systems had 5-15 minute delays in alerts, cost $50K/month in infrastructure, and couldn't scale beyond 100 sensors without significant code changes.",
+        "problem": "Traditional traffic monitoring systems take minutes to raise an alert and can't add sensors without major code changes.",
         "solution": "100% reactive architecture: IoT Sensors → IoT Hub → Stream Analytics → Blob Storage → Event Grid → Azure Functions (Durable) → SignalR → Dashboard. Implemented durable orchestration for workflow control, cooldown system with max 3 consecutive executions, and real-time WebSocket communication.",
-        "impact": "Scalability from 1 to 10,000 sensors without code changes. 95% reduction in projected costs via FinOps pattern (pay only for milliseconds of processing). Alerts in seconds from detection to dashboard. Passwordless security with Managed Identity and RBAC."
+        "impact": "Scalability from 1 to 10,000 sensors without code changes. Low cost with the serverless model: you only pay for processing time. Alerts in seconds from detection to dashboard. Passwordless security with Managed Identity and RBAC."
       },
       {
         "title": "Engli-Cards App",
         "description": "Educational mobile app for interactive English learning through digital flashcards, practical exercises and user progress tracking.",
         "problem": "Traditional language learning methods (rote memorization, physical cards) have low retention and high abandonment. Students need interactive tools with immediate feedback and progress measurement.",
         "solution": "Mobile app with React Native + Expo, Node.js/Express backend, PostgreSQL for persistence, Redis for real-time caching. Implemented interactive flashcards with sequential/random mode, multiple choice and fill-in-the-blank exercises, and performance statistics dashboard.",
-        "impact": "Load time reduced to <3 seconds. Exercise response in <2 seconds. Supports 300+ concurrent users. Progress system with success percentage and practice history."
+        "impact": "Load time reduced to <3 seconds. Exercise response in <2 seconds. Progress system with success percentage and practice history."
       },
       {
         "title": "Trazo",
@@ -118,41 +133,36 @@
       {
         "title": "CeroIA",
         "description": "AI-powered photographic certification system. Generates immutable SHA-256 hash signatures to guarantee image authenticity against fraud, deepfakes, and legal use.",
-        "problem": "Image fraud costs millions to insurers. In 2026, altering photos is trivial (Photoshop, deepfakes). 63% don't trust press photos. Without verifiable certificate, photos lose evidentiary value in court.",
+        "problem": "Image fraud costs millions to insurers. In 2026, altering photos is trivial (Photoshop, deepfakes). Without verifiable certificate, photos lose evidentiary value in court.",
         "solution": "Mobile app with direct capture from sensor (gallery blocked). Instant SHA-256 hash after shutter, GPS coordinates sealed in chain, atomic sensor timestamp. Triple redundancy in security. Immutable cryptographic chain of custody.",
         "impact": "Capture → hash → certification in under 1 second. Integrity verification of bits, timestamp and location. Use cases: insurers (false claims), press (chain of custody), legal (digital forensics), real estate (property audits)."
-      },
-      {
-        "title": "Observability & Monitoring",
-        "description": "Proactive monitoring stack for microservices architectures. Intelligent alerts and real-time dashboards to ensure 99.9% availability.",
-        "problem": "Microservices architecture with 15+ services. Without observability, incidents took 2-4 hours to detect. Downtime cost $50K/hour in lost revenue.",
-        "solution": "ELK + Grafana + Prometheus stack. Custom dashboards per service, SLO-based alerts with automatic escalation. Centralized logging with trace correlation.",
-        "impact": "MTTR reduced from 3h to 15min average. 99.95% uptime achieved. Predictive alerts detect 80% of issues before impacting users."
       }
-    ]
+    ],
+    "verDetalles": "Details",
+    "problema": "The problem",
+    "solucion": "The solution",
+    "impacto": "Impact",
+    "stack": "Stack",
+    "cerrar": "Close"
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Have a project in mind? Let's talk!",
-    "infoTitle": "Contact Information",
+    "subtitle": "Tell me what you need built and I will reply by email",
     "email": "Email",
     "telefono": "Phone",
     "ubicacion": "Location",
-    "followMe": "Follow me on social media",
-    "talkToMe": "Talk to Me",
-    "formDescription": "Do you have any questions or proposals? Send me a message and I will respond as soon as possible.",
-    "namePlaceholder": "Your name",
-    "emailPlaceholder": "your@email.com",
-    "messagePlaceholder": "Your message...",
-    "sending": "Sending...",
-    "sendMessage": "Send Message",
-    "messageSent": "Message sent!",
-    "messageSentDesc": "Thank you for reaching out. I will reply soon."
+    "followMe": "Elsewhere",
+    "talkToMe": "Write to me",
+    "formDescription": "One line about the project is enough to start.",
+    "namePlaceholder": "Name",
+    "emailPlaceholder": "Email",
+    "messagePlaceholder": "Message",
+    "sending": "Sending…",
+    "sendMessage": "Send message",
+    "messageSent": "Message sent",
+    "messageSentDesc": "Thanks. I will reply by email soon."
   },
   "footer": {
-    "description": "Full Stack Developer passionate about creating technology solutions that truly make a difference for my clients.",
-    "quickLinks": "Quick Links",
-    "socialNetworks": "Social Networks",
-    "rights": "All rights reserved."
+    "description": "full stack developer in Medellín"
   }
 }
