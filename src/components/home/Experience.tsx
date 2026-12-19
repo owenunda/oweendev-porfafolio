@@ -1,110 +1,53 @@
 import { useTranslation } from 'react-i18next';
-import { useInView } from '@/hooks/useInView';
+import { SectionHeader } from './Seal';
+
+interface Job {
+  title: string;
+  company: string;
+  period: string;
+  summary?: string;
+  responsibilities: string[];
+  stack?: string[];
+}
 
 export function Experience() {
   const { t } = useTranslation();
-  const { ref, isInView } = useInView({ threshold: 0.1 });
-
-  const jobs = t('experience.jobs', { returnObjects: true }) as Array<{
-    title: string;
-    company: string;
-    period: string;
-    responsibilities: string[];
-  }>;
+  const jobs = t('experience.jobs', { returnObjects: true }) as Job[];
 
   return (
-    <section id="experiencia" className="section-padding bg-muted/30">
+    <section id="experiencia" className="section-padding border-t border-border">
       <div className="section-container">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-px w-8 bg-primary/40" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">{t('experience.subtitle')}</span>
-          </div>
-          <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
-            {t('experience.title')}
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            {t('experience.description')}
-          </p>
-        </div>
+        <SectionHeader title={t('experience.title')} />
 
-        {/* Timeline */}
-        <div
-          ref={ref as React.RefObject<HTMLDivElement>}
-          className="relative max-w-4xl mx-auto"
-        >
-          {/* Vertical Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border md:-translate-x-0.5" />
-
-          {jobs.map((exp, index) => {
-            const isLeft = index % 2 === 0;
-
-            return (
-              <div
-                key={index}
-                className={`relative flex flex-col md:flex-row md:items-center mb-12 last:mb-0 transition-all duration-700 ${
-                  isInView
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-8'
-                }`}
-                style={{
-                  transitionDelay: isInView ? `${index * 150}ms` : '0ms',
-                }}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-primary rounded-full -translate-x-1/2 z-10 ring-4 ring-background" />
-
-                {/* Content Card */}
-                <div
-                  className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${
-                    isLeft ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'
-                  }`}
-                >
-                  <div className="bg-card rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-shadow duration-300">
-                    {/* Period Badge */}
-                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm rounded-full font-medium mb-3">
-                      {exp.period}
-                    </span>
-
-                    {/* Title& Company */}
-                    <h3 className="font-serif text-xl font-medium text-foreground mb-1">
-                      {exp.title}
-                    </h3>
-                    <p className="text-primary font-medium mb-4">
-                      {exp.company}
-                    </p>
-
-                    {/* Responsibilities */}
-                    <ul className="space-y-2 mb-4">
-                      {exp.responsibilities.map((resp, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start gap-2 text-sm text-muted-foreground"
-                        >
-                          <i className="ri-checkbox-circle-line text-secondary mt-0.5" />
-                          <span>{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Stack */}
-                    <div className="flex flex-wrap gap-2">
-                      {['Node.js', 'Express.js', 'PostgreSQL', 'Git', 'GitHub', 'MongoDB'].map((tech, i) => (
-                        <span
-                          key={i}
-                          className="px-2 py-1 bg-muted text-muted-foreground text-xs rounded-md"
-                        >
-                          {tech}
+        <ol className="border-t border-border">
+          {jobs.map((job) => (
+            <li key={`${job.title}-${job.period}`} className="grid gap-4 border-b border-border py-10 md:grid-cols-[200px_1fr] md:gap-12">
+              <p className="font-mono text-xs tabular-nums text-muted-foreground md:pt-2">{job.period}</p>
+              <div>
+                <h3 className="font-serif text-2xl font-medium text-foreground">{job.title}</h3>
+                <p className="mt-1 text-sm text-secondary-ink">{job.company}</p>
+                {job.summary && (
+                  <p className="mt-6 max-w-2xl text-sm leading-relaxed text-foreground/85">{job.summary}</p>
+                )}
+                {job.responsibilities.length > 0 && (
+                  <ul className={`${job.summary ? 'mt-4' : 'mt-6'} max-w-2xl space-y-3`}>
+                    {job.responsibilities.map((r) => (
+                      <li key={r} className="grid grid-cols-[16px_1fr] gap-2 text-sm leading-relaxed text-secondary-ink">
+                        <span className="pt-[9px]" aria-hidden="true">
+                          <span className="block h-px w-2 bg-muted-foreground" />
                         </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {job.stack && job.stack.length > 0 && (
+                  <p className="mt-6 font-mono text-xs text-muted-foreground">{job.stack.join(' · ')}</p>
+                )}
               </div>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

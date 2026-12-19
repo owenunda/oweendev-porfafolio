@@ -1,195 +1,98 @@
 import { useTranslation } from 'react-i18next';
-import { useInView } from '@/hooks/useInView';
 import { useForm, ValidationError } from '@formspree/react';
+import { ArrowUpRight, Check, Mail, MapPin, Phone } from 'lucide-react';
+import { SectionHeader } from './Seal';
+import { socialLinks } from './socialLinks';
 
 const contactInfo = [
-  {
-    icon: 'ri-mail-line',
-    labelKey: 'contact.email',
-    value: 'oweenunda.dev@gmail.com',
-    href: 'mailto:oweenunda.dev@gmail.com',
-  },
-  {
-    icon: 'ri-phone-line',
-    labelKey: 'contact.telefono',
-    value: '+57 3217775033',
-    href: 'tel:+573217775033',
-  },
-  {
-    icon: 'ri-map-pin-line',
-    labelKey: 'contact.ubicacion',
-    value: 'Medellín, Colombia',
-    href: '#',
-  },
+  { Icon: Mail, labelKey: 'contact.email', value: 'oweenunda.dev@gmail.com', href: 'mailto:oweenunda.dev@gmail.com' },
+  { Icon: Phone, labelKey: 'contact.telefono', value: '+57 321 777 5033', href: 'tel:+573217775033' },
+  { Icon: MapPin, labelKey: 'contact.ubicacion', value: 'Medellín, Colombia' },
 ];
 
-const socialLinks = [
-  {
-    icon: 'ri-github-line',
-    label: 'GitHub',
-    href: 'https://github.com/owenunda',
-  },
-  {
-    icon: 'ri-linkedin-box-line',
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/oweenunda/',
-  },
-  {
-    icon: 'ri-twitter-x-line',
-    label: 'Twitter',
-    href: 'https://twitter.com/oweenunda',
-  },
-];
+const field =
+  'w-full rounded-md border border-input bg-background px-4 py-3 text-foreground placeholder:text-faint transition-colors duration-150 focus:border-foreground/40 focus:outline-none';
 
 export function Contact() {
   const { t } = useTranslation();
-  const { ref, isInView } = useInView({ threshold: 0.1 });
-  const [state, handleSubmit] = useForm("xpqzynbn");
+  const [state, handleSubmit] = useForm('xpqzynbn');
 
   return (
-    <section id="contacto" className="section-padding bg-background">
+    <section id="contacto" className="section-padding border-t border-border">
       <div className="section-container">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-4">
-            {t('contact.title')}
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            {t('contact.subtitle')}
-          </p>
-        </div>
+        <SectionHeader title={t('contact.title')} description={t('contact.subtitle')} />
 
-        <div
-          ref={ref as React.RefObject<HTMLDivElement>}
-          className={`grid lg:grid-cols-2 gap-12 lg:gap-16 transition-all duration-700 ${
-            isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          {/* Contact Info */}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h3 className="font-serif text-2xl text-foreground mb-8">
-              {t('contact.infoTitle')}
-            </h3>
-
-            <div className="space-y-6 mb-10">
-              {contactInfo.map((item) => (
-                <a
-                  key={item.labelKey}
-                  href={item.href}
-                  className="flex items-center gap-4 text-foreground hover:text-primary transition-colors duration-300 group"
-                >
-                  <span className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
-                    <i className={`${item.icon} text-xl`} />
-                  </span>
-                  <div>
-                    <span className="block text-sm text-muted-foreground">
-                      {t(item.labelKey)}
-                    </span>
-                    <span className="font-medium">{item.value}</span>
-                  </div>
-                </a>
+            <dl className="border-t border-border">
+              {contactInfo.map(({ Icon, labelKey, value, href }) => (
+                <div key={labelKey} className="grid grid-cols-[16px_96px_1fr] items-center gap-3 border-b border-border py-4">
+                  <Icon size={16} strokeWidth={1.5} className="text-muted-foreground" />
+                  <dt className="text-sm text-muted-foreground">{t(labelKey)}</dt>
+                  <dd className="text-sm text-foreground">
+                    {href ? (
+                      <a href={href} className="transition-colors duration-150 hover:text-secondary-ink">{value}</a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
+                </div>
               ))}
-            </div>
+            </dl>
 
-            {/* Social Links */}
-            <div>
-              <h4 className="text-sm font-medium text-muted-foreground mb-4">
-                {t('contact.followMe')}
-              </h4>
-              <div className="flex gap-4">
-                {socialLinks.map((social) => (
+            <h3 className="mt-10 font-mono text-xs text-muted-foreground">{t('contact.followMe')}</h3>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              {socialLinks.map((s) => (
+                <li key={s.label}>
                   <a
-                    key={social.label}
-                    href={social.href}
+                    href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                    aria-label={social.label}
+                    className="inline-flex items-center gap-1 text-sm text-foreground transition-colors duration-150 hover:text-secondary-ink"
                   >
-                    <i className={`${social.icon} text-xl`} />
+                    {s.label}
+                    <ArrowUpRight size={16} strokeWidth={1.5} className="text-muted-foreground" />
                   </a>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-card rounded-3xl p-8 shadow-card">
-            <h3 className="font-serif text-2xl text-foreground mb-4">
-              {t('contact.talkToMe')}
-            </h3>
+          <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+            <h3 className="font-serif text-2xl font-medium text-foreground">{t('contact.talkToMe')}</h3>
             {state.succeeded ? (
-              <div className="text-center py-8">
-                <i className="ri-checkbox-circle-line text-5xl text-primary mb-4 block" />
-                <p className="text-foreground text-lg font-medium mb-2">
+              <div className="py-8">
+                <p className="flex items-center gap-2 text-lg font-medium text-foreground">
+                  <Check size={18} strokeWidth={1.5} />
                   {t('contact.messageSent')}
                 </p>
-                <p className="text-muted-foreground">
-                  {t('contact.messageSentDesc')}
-                </p>
+                <p className="mt-2 text-secondary-ink">{t('contact.messageSentDesc')}</p>
               </div>
             ) : (
               <>
-                <p className="text-muted-foreground mb-6">
-                  {t('contact.formDescription')}
-                </p>
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="relative">
-                    <input
-                      id="name"
-                      type="text"
-                      name="name"
-                      placeholder={t('contact.namePlaceholder')}
-                      required
-                      className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
-                    />
-                    <ValidationError
-                      prefix="Name"
-                      field="name"
-                      errors={state.errors}
-                      className="text-red-500 text-sm mt-1"
-                    />
+                <p className="mt-2 text-sm text-secondary-ink">{t('contact.formDescription')}</p>
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  <div>
+                    <label htmlFor="name" className="mb-2 block font-mono text-xs text-muted-foreground">{t('contact.namePlaceholder')}</label>
+                    <input id="name" type="text" name="name" autoComplete="name" required className={field} />
+                    <ValidationError prefix="Name" field="name" errors={state.errors} className="mt-1 text-sm text-seal" />
                   </div>
-                  <div className="relative">
-                    <input
-                      id="email"
-                      type="email"
-                      name="email"
-                      placeholder={t('contact.emailPlaceholder')}
-                      required
-                      className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
-                    />
-                    <ValidationError
-                      prefix="Email"
-                      field="email"
-                      errors={state.errors}
-                      className="text-red-500 text-sm mt-1"
-                    />
+                  <div>
+                    <label htmlFor="email" className="mb-2 block font-mono text-xs text-muted-foreground">{t('contact.emailPlaceholder')}</label>
+                    <input id="email" type="email" name="email" autoComplete="email" required className={field} />
+                    <ValidationError prefix="Email" field="email" errors={state.errors} className="mt-1 text-sm text-seal" />
                   </div>
-                  <div className="relative">
-                    <textarea
-                      id="message"
-                      name="message"
-                      placeholder={t('contact.messagePlaceholder')}
-                      required
-                      rows={4}
-                      className="w-full px-5 py-4 bg-background border border-border rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300 resize-none"
-                    />
-                    <ValidationError
-                      prefix="Message"
-                      field="message"
-                      errors={state.errors}
-                      className="text-red-500 text-sm mt-1"
-                    />
+                  <div>
+                    <label htmlFor="message" className="mb-2 block font-mono text-xs text-muted-foreground">{t('contact.messagePlaceholder')}</label>
+                    <textarea id="message" name="message" required rows={4} className={`${field} resize-none`} />
+                    <ValidationError prefix="Message" field="message" errors={state.errors} className="mt-1 text-sm text-seal" />
                   </div>
                   <button
                     type="submit"
                     disabled={state.submitting}
-                    className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-2xl font-medium hover:bg-ceroia-blue-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {state.submitting ? t('contact.sending') : t('contact.sendMessage')}
-                    <i className="ri-send-plane-line ml-2" />
                   </button>
                 </form>
               </>
